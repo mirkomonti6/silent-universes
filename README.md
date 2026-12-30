@@ -1,11 +1,16 @@
 # Silent universes of Petrov type I: uniqueness proofs
 
+**Read the papers (PDF):**
+
+- [Silent universes with Λ = 0: they are spatially homogeneous](silent-universes-lambda-zero.pdf)
+- [Silent universes with Λ ≠ 0: the Van den Bergh–Wylleman solutions are the only inhomogeneous ones](silent-universes-lambda-nonzero.pdf)
+
 A *silent universe* is a space-time filled with irrotational dust whose magnetic Weyl tensor vanishes, so no signal passes from one dust particle to the next. In 1997 van Elst, Uggla, Lesame, Ellis and Maartens, and independently Sopuerta, conjectured that with Λ = 0 and three distinct tidal eigenvalues (Petrov type I) the only silent universes are those of Bianchi type I. In 2004 Van den Bergh and Wylleman found inhomogeneous ones with Λ > 0, and asked whether there are others.
 
 | Paper | Result |
 |---|---|
-| [Λ = 0](silent-universes/paper.pdf) | With non-zero density, a silent universe of type I is locally of Bianchi type I: the conjecture of 1997. (The vacuum case is a theorem of Mars, 1999.) |
-| [Λ ≠ 0](silent-universes-lambda/paper.pdf) | The only inhomogeneous ones are the two families of Van den Bergh and Wylleman. With Λ < 0, or in vacuum, there are none. |
+| [Λ = 0](silent-universes-lambda-zero.pdf) | With non-zero density, a silent universe of type I is locally of Bianchi type I: the conjecture of 1997. (The vacuum case is a theorem of Mars, 1999.) |
+| [Λ ≠ 0](silent-universes-lambda-nonzero.pdf) | The only inhomogeneous ones are the two families of Van den Bergh and Wylleman. With Λ < 0, or in vacuum, there are none. |
 
 **Status.** The proofs, the programs and the text were made with Claude, an AI model by Anthropic. **No human expert has reviewed them yet.** We found no earlier published proof of the two results, but the search was not exhaustive and we claim no priority. Corrections are welcome: please open an issue.
 
@@ -13,7 +18,7 @@ A *silent universe* is a space-time filled with irrotational dust whose magnetic
 
 | Part of the argument | How it is established |
 |---|---|
-| A silent universe of type I has coordinates in which the metric is diagonal | **By hand** ([Λ = 0 paper](silent-universes/paper.pdf), Step 1) |
+| A silent universe of type I has coordinates in which the metric is diagonal | **By hand** ([Λ = 0 paper](silent-universes-lambda-zero.pdf), Step 1) |
 | A smooth diagonal metric that solves the equations has no spatial gradient at a point of type I, for any density, if Λ ≤ 0 or in vacuum. For any Λ this holds where the three expansion rates are non-zero | **Lean 4** ([`theorem/`](silent-universes-lambda/theorem/README.md)) |
 | If one expansion rate vanishes on an open set of type I, then Λ > 0 and the time dependence is that of the known families | **Lean 4** (same project) |
 | The formulas called curvature in the Lean files are the curvature of the metric | **Exact computation** (`check_curvature.py`) |

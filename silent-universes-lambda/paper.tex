@@ -7,7 +7,7 @@
 \maketitle
 
 \begin{abstract}
-\noindent A \emph{silent universe} is filled with irrotational dust and has vanishing magnetic Weyl tensor, so that no signal passes between dust particles. With $\Lambda=0$ and Petrov type I such universes are spatially homogeneous. With $\Lambda>0$ this is false: in 2004 Van den Bergh and Wylleman found inhomogeneous ones, and left open whether there are others. We prove that there are none. For $\Lambda\ne0$, a silent universe of Petrov type I is locally, on an open dense set, either of Bianchi type I or one of their two explicit metrics. For $\Lambda<0$, and also in vacuum for either sign of $\Lambda\ne0$, it is always of Bianchi type I. The difficult part of the proof is formalised: the proof assistant Lean 4 with the library Mathlib accepts the theorem that a smooth diagonal metric solving the field equations has no spatial gradient at any point of type I where the three expansion eigenvalues are non-zero. The formal theorem holds for every $\Lambda$ and every density; so it also covers the conjecture of 1997 for $\Lambda=0$, treated in the companion paper. What stays by hand is standard geometry (the existence of the diagonal coordinates) and an elementary integration. No human expert has reviewed the paper.
+\noindent A \emph{silent universe} is filled with irrotational dust and has vanishing magnetic Weyl tensor, so that no signal passes between dust particles. With $\Lambda=0$ and Petrov type I such universes were conjectured in 1997 to be spatially homogeneous. With $\Lambda>0$ this is false: in 2004 Van den Bergh and Wylleman found two inhomogeneous families, and Wylleman later conjectured that there are no others. We prove that there are none. For $\Lambda\ne0$, a silent universe of Petrov type I is locally, on an open dense set, either of Bianchi type I or one of their two explicit metrics. For $\Lambda<0$, and also in vacuum for either sign of $\Lambda\ne0$, it is always of Bianchi type I. The difficult part of the proof is formalised: the proof assistant Lean 4 with the library Mathlib accepts the theorem that a smooth diagonal metric solving the field equations has no spatial gradient at any point of type I where the three expansion eigenvalues are non-zero. The formal theorem holds for every $\Lambda$ and every density; so it also covers the conjecture of 1997 for $\Lambda=0$, treated in the companion paper. What stays by hand is standard geometry (the existence of the diagonal coordinates) and an elementary integration. No human expert has reviewed the paper.
 \end{abstract}
 
 \tableofcontents
@@ -50,7 +50,13 @@ The off-diagonal equations $R_{ab}=0$ are not even needed. Lean uses only its th
 \[\mu=-\frac{2\lambda^2}{1+e^{\lambda t}(f\cos\lambda x+h\sin\lambda x)},\]
 so the density is positive only where the denominator is negative, and it is negative when $f$ and $h$ are small. In (b) as well it is positive only in part of the domain.
 
-\paragraph{What is known.} The case $\Lambda=0$ was conjectured in 1997 \cite{EULEM,Sopuerta}; vacuum with $\Lambda=0$ is due to Mars \cite{Mars}, the case with three symmetries to Wylleman and Van den Bergh \cite{WB}; the general case with $\mu\ne0$ is treated in \cite{Zero}, and is covered by the formal theorem above. For $\Lambda\neq0$, metrics (b) and (c), and the analysis of the case with one zero expansion eigenvalue, are in \cite{BW}. We found no published uniqueness proof. The search was on the web, not exhaustive, and we claim no priority.
+\emph{A note on conventions.} The density in \cite{BW} contains the cosmological constant: it is our $\mu+\Lambda$. With this change their formula (44), for (b), agrees with ours. For (c) we find
+\[\mu+\Lambda=\lambda^2\,\frac{f\cos\lambda x+h\sin\lambda x-e^{-\lambda t}}{f\cos\lambda x+h\sin\lambda x+e^{-\lambda t}},\]
+while (46) in the arXiv version has numerator and denominator exchanged. It seems a misprint, and nothing in \cite{BW} depends on it.
+
+\paragraph{What is known.} The case $\Lambda=0$ was conjectured in 1997 \cite{EULEM,Sopuerta}; vacuum with $\Lambda=0$ is due to Mars \cite{Mars}, the case with a three-dimensional group of isometries to Wylleman and Van den Bergh \cite{WB}; the general case with $\mu\ne0$ is treated in \cite{Zero}, and is covered by the formal theorem above. For $\Lambda\neq0$, metrics (b) and (c), and the analysis of the case with one zero expansion eigenvalue, are in \cite{BW}. That these two families are the only inhomogeneous ones, and that there are none for $\Lambda\le0$, was then conjectured by Wylleman \cite{W06,W08}, on the evidence of computer calculations. We call it the \emph{generalised conjecture}. For irrotational dust its statement is that of Theorem \ref{thm:main}. In \cite{W08} it is also given in a wider form, which includes rotating dust: a dust space-time of type I with $H_{ab}=0$ is of Bianchi type I, or it has a geodesic spatial eigenvector field of $E_{ab}$. Metrics (b) and (c) have one, $\partial_x$. Our theorem covers only the part without rotation.
+
+Apostolopoulos and Carot \cite{AC} published in 2007 a proof of the case $\Lambda=0$, and say that it extends to $\Lambda\neq0$ when the shear eigenvalues are not proportional to the expansion. Wylleman \cite[note 41]{W08} wrote that this attempt ``contains conceptual mistakes, as will be commented on elsewhere''. We did not find the announced comment, and we too were not able to complete one step of the argument; the companion paper \cite{Zero} says which. The present proof is independent of theirs. We found no other uniqueness proof. The search was on the web, not exhaustive, and we claim no priority.
 
 \section{Step 1. From geometry to six numbers}
 
@@ -61,7 +67,7 @@ Let $k_a$ be the eigenvalues of the expansion tensor and $s_a$ those of $S_{ab}=
 \item \emph{Evolution} (Lemma 4 there). The equations for $E'$ and $\mu'$ do not contain $\Lambda$. The geodesic deviation does: $k_a'=-k_a^2-s_a+L$.
 \item \emph{Diagonal slices} (Lemma 5 there). If the frame were not hypersurface-orthogonal, one would have $k_a=\alpha s_a+\beta$ for $a=1,2,3$ during an interval of time, so the determinant with rows $(k_a,s_a,1)$ would vanish there. The new term adds $L$ to every $k_a'$, that is a multiple of the column of ones, and does not change the derivative of the determinant, $-4\alpha^2(s_1-s_2)(s_1-s_3)(s_2-s_3)$. So $\alpha=0$ and the three $k_a$ coincide; then so do the three $k_a'$, hence the three $s_a$, against type I.
 \end{itemize}
-\Hand\ So we have a common eigenframe $e_a$, parallel along the particles, spatial coordinates (the same for all times) with $h=\sum A_b^2\dd x_b^2$, and
+\Hand\ The common eigenframe and the diagonal form are known results of Barnes and Rowlingson \cite{BR}, used also in \cite{BW} with $\Lambda\neq0$; we prove them again because the rest depends on them. So we have a common eigenframe $e_a$, parallel along the particles, spatial coordinates (the same for all times) with $h=\sum A_b^2\dd x_b^2$, and
 \begin{equation}\label{eq:evol}
 k_a'=-k_a^2-s_a+L,\qquad s_a'=-k_a\Sigma-(k_b+k_c)s_a+k_bs_c+k_cs_b ,
 \end{equation}
@@ -203,7 +209,11 @@ where $A_2=-9Q\,(Q\beta^2+4(G+2)\beta+6G^2+14G+8)$. If $A_1$ and $A_2$ are not b
 
 Let $G$ be transcendental over $\mathbb Q$. We show that $b^2/H^2$, $R/H^2$, $B^2/H^2$, $m/H^2$ are algebraic over $\mathbb Q(G)$, and $H\neq0$. Differentiating $R/H^2$ in time, so is $L/H^2$, and Step 4 applies with $u=G$. In Lean these are \texttt{ratio} (the claim) and \texttt{caseGtrans} (the conclusion). \Lean
 
-The argument has four parts. The first, the second and the logic of the other two are ordinary algebra. The certificates in the last two are computations modulo a prime, which we describe so that they can be repeated.
+\paragraph{A toy example.} The mechanism is simple, and a small case shows all of it. Let $x,y$ be not both zero, in a field containing $G$ and $t$, with
+\[y\,(x+ty)=0,\qquad (x+ty)(x-Gy)=0,\qquad x+ty\ne0 .\]
+We want to exclude that $G$ and $t$ are independent. (Here one sees at once that there is no solution at all; the point is how to see it without solving.) If they are independent, we may look at the equations where $t=0$ and $G=7$, after rescaling so that the largest of $x,y$ is $1$. They become $xy=0$ and $x(x-7y)=0$, and the only solution is the point $x=0$, $y=1$. So the true $(x,y)$ is close to this point. That is no contradiction yet, because on the line $x+ty=0$, which passes through the point, both equations hold for every $t$. But put $\epsilon=x+ty$. It is small and not zero, and the first equation is $y\,\epsilon=0$. Divide by $\epsilon$: then $y=0$, while $y$ is close to $1$. This is the contradiction. Below, the five polynomials $F_i$ take the place of the two equations, six families of states the place of the line, and the hypotheses of the theorem the place of $x+ty\neq0$.
+
+\paragraph{The argument} has four parts: choose where to look (1), rescale (2), list the points where the state can be (3), and exclude each of them (4). The first, the second and the logic of the other two are ordinary algebra. The certificates in the last two are computations modulo a prime, which we describe so that they can be repeated.
 
 \Comp \textbf{1. The idea.} Suppose the claim is false. Then for one of the four numbers $x\in\{b^2,R,B^2,m\}$, $x\neq0$, the ratio $t=H^2/x$ is either zero or transcendental over $\mathbb Q(G)$. (If $H=0$, take $x=R$.) So $G$ and $t$, if $t\ne0$, satisfy no polynomial relation with integer coefficients. Nothing prevents us from ``setting'' $G=7$, $t=0$ and working modulo the prime $\ell=32003$. In precise terms: in the ring $\mathbb Z[G,t]$ the elements $\ell,\ G-7,\ t$ generate a maximal ideal, and by a standard theorem (existence of valuation rings dominating a local ring) there is a valuation ring $\mathcal O$ of the algebraic closure of $\mathbb K$ in whose residue field $\ell=0$, $G=7$ and $t=0$. \Hand, \Lean\ (\texttt{Loc.exPlace})
 
@@ -313,12 +323,14 @@ So Theorem \ref{thm:main} \emph{as a whole} is not a Lean theorem: Lean takes th
 
 The formal theorem was first proved for $\Lambda\neq0$ only; Section \ref{sec:zero} was added later. An earlier, unpublished version of this paper had a longer Step 6, with four slices and multiplicities, and Gr\"obner bases in Step 4. Its programs are still in \texttt{check/} as an independent confirmation (\texttt{c1}--\texttt{c5}), together with the recomputation of a second AI reader. This work was carried out with Claude, an AI model made by Anthropic. \textbf{No human expert has checked it yet.} The parts to read first are the three lines ``by hand'' in the table and the definition \texttt{SilentDust} in \texttt{theorem/Mm/Smooth.lean}.
 
+\paragraph{Sources.} We know \cite{BR} and \cite{Sopuerta} only through the later papers that quote them.
+
 \section{Discussion: what we expect to be new, and what it implies}\label{sec:new}
 
 \paragraph{What we expect to be new.} As far as our search goes (web, not exhaustive, no claim of priority). A recent paper on the Weyl tensor of Bianchi I universes \cite{Tedesco} starts from a homogeneous metric and does not touch these questions.
 \begin{enumerate}\itemsep2pt
-\item \emph{The answer to the open problem of \cite{BW}}: with $\Lambda\ne0$ there is no other inhomogeneous silent universe of type I. Not new are the two metrics and the treatment of the case with one zero eigenvalue, which are in \cite{BW}.
-\item \emph{The negative and the vacuum case}: Bianchi I for every $\Lambda<0$, and for silent vacuum with $\Lambda\neq0$ of either sign. The known vacuum theorem, for $\Lambda=0$, is in \cite{Mars}; the formal proof covers it again.
+\item \emph{A complete proof of the generalised conjecture of \cite{W06,W08}}, for dust without rotation; it answers the open problem of \cite{BW}: with $\Lambda\ne0$ there is no other inhomogeneous silent universe of type I. The statement is not new, and outside degenerate cases it is also claimed in \cite{AC}, with the reservations given in Section 1. Not new are the two metrics and the treatment of the case with one zero eigenvalue, which are in \cite{BW}.
+\item \emph{The negative and the vacuum case}: Bianchi I for every $\Lambda<0$, and for silent vacuum with $\Lambda\neq0$ of either sign. Both were conjectured in \cite{W06,W08}. For the vacuum, Conjecture 5.2 of \cite{W08} does not assume that the observers have no rotation; but the rotating case is excluded by Theorem 5.1 there. The two results together give that conjecture. The known vacuum theorem, for $\Lambda=0$, is in \cite{Mars}; the formal proof covers it again.
 \item \emph{A machine-checked proof} of the central step. We found no other uniqueness theorem for a class of cosmological solutions formalised in a proof assistant.
 \item \emph{Two tools}: the constants $k_2-p$, $k_3-\bar p$ along a curve of states (Step 4), and the exact use of one prime with a valuation ring in an integrability problem (Step 6). The ingredients are standard; we have not seen this combination here.
 \end{enumerate}
@@ -335,11 +347,15 @@ The formal theorem was first proved for $\Lambda\neq0$ only; Section \ref{sec:ze
 
 \begin{thebibliography}{99}\small
 \bibitem{Zero} Silent dust universes of Petrov type I with $\Lambda=0$ are spatially homogeneous: a computer-assisted proof. Companion paper (2026), folder \texttt{silent-universes} of the same repository.
-\bibitem{BW} N. Van den Bergh, L. Wylleman, Silent universes with a cosmological constant, Class. Quantum Grav. 21, 2291 (2004). \url{https://arxiv.org/abs/gr-qc/0402125}. Read in part.
-\bibitem{EULEM} H. van Elst, C. Uggla, W. M. Lesame, G. F. R. Ellis, R. Maartens, Integrability of irrotational silent cosmological models, Class. Quantum Grav. 14, 1151 (1997). \url{https://doi.org/10.1088/0264-9381/14/5/018}. Abstract only.
-\bibitem{Sopuerta} C. F. Sopuerta, New study of silent universes, Phys. Rev. D 55, 5936 (1997). \url{https://doi.org/10.1103/physrevd.55.5936}. Not read; quoted from later papers.
-\bibitem{Mars} M. Mars, 3+1 description of silent universes: a uniqueness result for the Petrov type I vacuum case, Class. Quantum Grav. 16, 3245 (1999). \url{https://arxiv.org/abs/gr-qc/9909089}. Introduction, main theorem and structure of the proof read.
-\bibitem{WB} L. Wylleman, N. Van den Bergh, Petrov type I silent universes with $G_3$ isometry group: the uniqueness result recovered, Class. Quantum Grav. 23, 329 (2006). \url{https://arxiv.org/abs/gr-qc/0508092}. Abstract only.
-\bibitem{Tedesco} L. Tedesco, Dynamical Weyl degeneracy in Bianchi I cosmology (2026). \url{https://arxiv.org/abs/2612.33635}. Abstract, introduction and statements read.
+\bibitem{BW} N. Van den Bergh, L. Wylleman, Silent universes with a cosmological constant, Class. Quantum Grav. 21, 2291 (2004). \url{https://arxiv.org/abs/gr-qc/0402125}.
+\bibitem{BR} A. Barnes, R. R. Rowlingson, Irrotational perfect fluids with a purely electric Weyl tensor, Class. Quantum Grav. 6, 949 (1989).
+\bibitem{EULEM} H. van Elst, C. Uggla, W. M. Lesame, G. F. R. Ellis, R. Maartens, Integrability of irrotational silent cosmological models, Class. Quantum Grav. 14, 1151 (1997). \url{https://doi.org/10.1088/0264-9381/14/5/018}.
+\bibitem{Sopuerta} C. F. Sopuerta, New study of silent universes, Phys. Rev. D 55, 5936 (1997). \url{https://doi.org/10.1103/physrevd.55.5936}.
+\bibitem{Mars} M. Mars, 3+1 description of silent universes: a uniqueness result for the Petrov type I vacuum case, Class. Quantum Grav. 16, 3245 (1999). \url{https://arxiv.org/abs/gr-qc/9909089}.
+\bibitem{WB} L. Wylleman, N. Van den Bergh, Petrov type I silent universes with $G_3$ isometry group: the uniqueness result recovered, Class. Quantum Grav. 23, 329 (2006). \url{https://arxiv.org/abs/gr-qc/0508092}.
+\bibitem{W06} L. Wylleman, Anti-Newtonian universes do not exist, Class. Quantum Grav. 23, 2727 (2006). \url{https://arxiv.org/abs/gr-qc/0601142}.
+\bibitem{AC} P. S. Apostolopoulos, J. Carot, Uniqueness of Petrov type D spatially inhomogeneous irrotational silent models, Int. J. Mod. Phys. A 22, 1983 (2007). \url{https://arxiv.org/abs/gr-qc/0605130}.
+\bibitem{W08} L. Wylleman, Algebraically general, gravito-electric rotating dust (2008). \url{https://arxiv.org/abs/0804.3222}.
+\bibitem{Tedesco} L. Tedesco, Dynamical Weyl degeneracy in Bianchi I cosmology (2026). \url{https://arxiv.org/abs/2612.33635}.
 \end{thebibliography}
 \end{document}

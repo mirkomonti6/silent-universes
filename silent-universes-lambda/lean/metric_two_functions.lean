@@ -1,9 +1,10 @@
--- ds^2 = -dt^2 + dx^2 + (exp(-w*t) + f*cos(w*x))^2*dy^2 + (exp(w*t) + g*sin(w*x))^2*dz^2; matter: dust; cosmologicall constant: w^2; rho = (w^2 - w^2*exp(-w*t)/(exp(-w*t) + f*cos(w*x)) - w^2*exp(w*t)/(exp(w*t) + g*sin(w*x)))/(4*pi), p = 0
+-- ds^2 = -dt^2 + dx^2 + (exp(-w*t) + f*cos(w*x))^2*dy^2 + (exp(w*t) + g*sin(w*x))^2*dz^2; matter: dust; cosmological constant: w^2; rho = (w^2 - w^2*exp(-w*t)/(exp(-w*t) + f*cos(w*x)) - w^2*exp(w*t)/(exp(w*t) + g*sin(w*x)))/(4*pi), p = 0
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 4000
 
 set_option linter.unusedVariables false
 set_option linter.unusedSimpArgs false
+set_option linter.unusedSectionVars false
 open Lean.Grind
 
 /-- A derivation: additive, with the Leibniz rule. -/
@@ -326,52 +327,52 @@ def uu (X : Geo K) (a b : Ix) : K := g X a .x_t * g X b .x_t * 1
 def Matter (X : Geo K) (a b : Ix) : K :=
   8 * X.pi0 * ((rho X + p X) * uu X a b + X.iv1 * (rho X - p X) * g X a b) + cosmological X * g X a b
 
-theorem inversa_v_0_0 (X : Geo K) : sum4 (fun e => gi X .x_t e * g X e .x_t) = 1 := by
+theorem inverse_v_0_0 (X : Geo K) : sum4 (fun e => gi X .x_t e * g X e .x_t) = 1 := by
   try simp only [sum4, gi_v_0_0, g_v_0_0, gi_v_0_1, g_v_1_0, gi_v_0_2, g_v_2_0, gi_v_0_3, g_v_3_0, Semiring.zero_mul, Semiring.mul_zero, Semiring.add_zero, AddCommMonoid.zero_add, Semiring.one_mul, Semiring.mul_one, Ring.sub_eq_add_neg, neg_zero', Der.zero]
   try (have q0 := X.h_iv1; grind (ring := true) (ringSteps := 20000000))
-theorem inversa_v_0_1 (X : Geo K) : sum4 (fun e => gi X .x_t e * g X e .x_x) = 0 := by
+theorem inverse_v_0_1 (X : Geo K) : sum4 (fun e => gi X .x_t e * g X e .x_x) = 0 := by
   try simp only [sum4, gi_v_0_0, g_v_0_1, gi_v_0_1, g_v_1_1, gi_v_0_2, g_v_2_1, gi_v_0_3, g_v_3_1, Semiring.zero_mul, Semiring.mul_zero, Semiring.add_zero, AddCommMonoid.zero_add, Semiring.one_mul, Semiring.mul_one, Ring.sub_eq_add_neg, neg_zero', Der.zero]
   try (have q0 := X.h_iv1; grind (ring := true) (ringSteps := 20000000))
-theorem inversa_v_0_2 (X : Geo K) : sum4 (fun e => gi X .x_t e * g X e .x_y) = 0 := by
+theorem inverse_v_0_2 (X : Geo K) : sum4 (fun e => gi X .x_t e * g X e .x_y) = 0 := by
   try simp only [sum4, gi_v_0_0, g_v_0_2, gi_v_0_1, g_v_1_2, gi_v_0_2, g_v_2_2, gi_v_0_3, g_v_3_2, Semiring.zero_mul, Semiring.mul_zero, Semiring.add_zero, AddCommMonoid.zero_add, Semiring.one_mul, Semiring.mul_one, Ring.sub_eq_add_neg, neg_zero', Der.zero]
   try (have q0 := X.h_iv1; grind (ring := true) (ringSteps := 20000000))
-theorem inversa_v_0_3 (X : Geo K) : sum4 (fun e => gi X .x_t e * g X e .x_z) = 0 := by
+theorem inverse_v_0_3 (X : Geo K) : sum4 (fun e => gi X .x_t e * g X e .x_z) = 0 := by
   try simp only [sum4, gi_v_0_0, g_v_0_3, gi_v_0_1, g_v_1_3, gi_v_0_2, g_v_2_3, gi_v_0_3, g_v_3_3, Semiring.zero_mul, Semiring.mul_zero, Semiring.add_zero, AddCommMonoid.zero_add, Semiring.one_mul, Semiring.mul_one, Ring.sub_eq_add_neg, neg_zero', Der.zero]
   try (have q0 := X.h_iv1; grind (ring := true) (ringSteps := 20000000))
-theorem inversa_v_1_0 (X : Geo K) : sum4 (fun e => gi X .x_x e * g X e .x_t) = 0 := by
+theorem inverse_v_1_0 (X : Geo K) : sum4 (fun e => gi X .x_x e * g X e .x_t) = 0 := by
   try simp only [sum4, gi_v_1_0, g_v_0_0, gi_v_1_1, g_v_1_0, gi_v_1_2, g_v_2_0, gi_v_1_3, g_v_3_0, Semiring.zero_mul, Semiring.mul_zero, Semiring.add_zero, AddCommMonoid.zero_add, Semiring.one_mul, Semiring.mul_one, Ring.sub_eq_add_neg, neg_zero', Der.zero]
   try (have q0 := X.h_iv1; grind (ring := true) (ringSteps := 20000000))
-theorem inversa_v_1_1 (X : Geo K) : sum4 (fun e => gi X .x_x e * g X e .x_x) = 1 := by
+theorem inverse_v_1_1 (X : Geo K) : sum4 (fun e => gi X .x_x e * g X e .x_x) = 1 := by
   try simp only [sum4, gi_v_1_0, g_v_0_1, gi_v_1_1, g_v_1_1, gi_v_1_2, g_v_2_1, gi_v_1_3, g_v_3_1, Semiring.zero_mul, Semiring.mul_zero, Semiring.add_zero, AddCommMonoid.zero_add, Semiring.one_mul, Semiring.mul_one, Ring.sub_eq_add_neg, neg_zero', Der.zero]
   try (have q0 := X.h_iv1; grind (ring := true) (ringSteps := 20000000))
-theorem inversa_v_1_2 (X : Geo K) : sum4 (fun e => gi X .x_x e * g X e .x_y) = 0 := by
+theorem inverse_v_1_2 (X : Geo K) : sum4 (fun e => gi X .x_x e * g X e .x_y) = 0 := by
   try simp only [sum4, gi_v_1_0, g_v_0_2, gi_v_1_1, g_v_1_2, gi_v_1_2, g_v_2_2, gi_v_1_3, g_v_3_2, Semiring.zero_mul, Semiring.mul_zero, Semiring.add_zero, AddCommMonoid.zero_add, Semiring.one_mul, Semiring.mul_one, Ring.sub_eq_add_neg, neg_zero', Der.zero]
   try (have q0 := X.h_iv1; grind (ring := true) (ringSteps := 20000000))
-theorem inversa_v_1_3 (X : Geo K) : sum4 (fun e => gi X .x_x e * g X e .x_z) = 0 := by
+theorem inverse_v_1_3 (X : Geo K) : sum4 (fun e => gi X .x_x e * g X e .x_z) = 0 := by
   try simp only [sum4, gi_v_1_0, g_v_0_3, gi_v_1_1, g_v_1_3, gi_v_1_2, g_v_2_3, gi_v_1_3, g_v_3_3, Semiring.zero_mul, Semiring.mul_zero, Semiring.add_zero, AddCommMonoid.zero_add, Semiring.one_mul, Semiring.mul_one, Ring.sub_eq_add_neg, neg_zero', Der.zero]
   try (have q0 := X.h_iv1; grind (ring := true) (ringSteps := 20000000))
-theorem inversa_v_2_0 (X : Geo K) : sum4 (fun e => gi X .x_y e * g X e .x_t) = 0 := by
+theorem inverse_v_2_0 (X : Geo K) : sum4 (fun e => gi X .x_y e * g X e .x_t) = 0 := by
   try simp only [sum4, gi_v_2_0, g_v_0_0, gi_v_2_1, g_v_1_0, gi_v_2_2, g_v_2_0, gi_v_2_3, g_v_3_0, Semiring.zero_mul, Semiring.mul_zero, Semiring.add_zero, AddCommMonoid.zero_add, Semiring.one_mul, Semiring.mul_one, Ring.sub_eq_add_neg, neg_zero', Der.zero]
   try (have q0 := X.h_iv0; have q1 := X.h_sin0; have q2 := X.h_iv1; have q3 := X.h_iv4; grind (ring := true) (ringSteps := 20000000))
-theorem inversa_v_2_1 (X : Geo K) : sum4 (fun e => gi X .x_y e * g X e .x_x) = 0 := by
+theorem inverse_v_2_1 (X : Geo K) : sum4 (fun e => gi X .x_y e * g X e .x_x) = 0 := by
   try simp only [sum4, gi_v_2_0, g_v_0_1, gi_v_2_1, g_v_1_1, gi_v_2_2, g_v_2_1, gi_v_2_3, g_v_3_1, Semiring.zero_mul, Semiring.mul_zero, Semiring.add_zero, AddCommMonoid.zero_add, Semiring.one_mul, Semiring.mul_one, Ring.sub_eq_add_neg, neg_zero', Der.zero]
   try (have q0 := X.h_iv0; have q1 := X.h_sin0; have q2 := X.h_iv1; have q3 := X.h_iv4; grind (ring := true) (ringSteps := 20000000))
-theorem inversa_v_2_2 (X : Geo K) : sum4 (fun e => gi X .x_y e * g X e .x_y) = 1 := by
+theorem inverse_v_2_2 (X : Geo K) : sum4 (fun e => gi X .x_y e * g X e .x_y) = 1 := by
   try simp only [sum4, gi_v_2_0, g_v_0_2, gi_v_2_1, g_v_1_2, gi_v_2_2, g_v_2_2, gi_v_2_3, g_v_3_2, Semiring.zero_mul, Semiring.mul_zero, Semiring.add_zero, AddCommMonoid.zero_add, Semiring.one_mul, Semiring.mul_one, Ring.sub_eq_add_neg, neg_zero', Der.zero]
   try (have q0 := X.h_iv0; have q1 := X.h_sin0; have q2 := X.h_iv1; have q3 := X.h_iv4; grind (ring := true) (ringSteps := 20000000))
-theorem inversa_v_2_3 (X : Geo K) : sum4 (fun e => gi X .x_y e * g X e .x_z) = 0 := by
+theorem inverse_v_2_3 (X : Geo K) : sum4 (fun e => gi X .x_y e * g X e .x_z) = 0 := by
   try simp only [sum4, gi_v_2_0, g_v_0_3, gi_v_2_1, g_v_1_3, gi_v_2_2, g_v_2_3, gi_v_2_3, g_v_3_3, Semiring.zero_mul, Semiring.mul_zero, Semiring.add_zero, AddCommMonoid.zero_add, Semiring.one_mul, Semiring.mul_one, Ring.sub_eq_add_neg, neg_zero', Der.zero]
   try (have q0 := X.h_iv0; have q1 := X.h_sin0; have q2 := X.h_iv1; have q3 := X.h_iv4; grind (ring := true) (ringSteps := 20000000))
-theorem inversa_v_3_0 (X : Geo K) : sum4 (fun e => gi X .x_z e * g X e .x_t) = 0 := by
+theorem inverse_v_3_0 (X : Geo K) : sum4 (fun e => gi X .x_z e * g X e .x_t) = 0 := by
   try simp only [sum4, gi_v_3_0, g_v_0_0, gi_v_3_1, g_v_1_0, gi_v_3_2, g_v_2_0, gi_v_3_3, g_v_3_0, Semiring.zero_mul, Semiring.mul_zero, Semiring.add_zero, AddCommMonoid.zero_add, Semiring.one_mul, Semiring.mul_one, Ring.sub_eq_add_neg, neg_zero', Der.zero]
   try (have q0 := X.h_sin0; have q1 := X.h_iv1; have q2 := X.h_iv5; grind (ring := true) (ringSteps := 20000000))
-theorem inversa_v_3_1 (X : Geo K) : sum4 (fun e => gi X .x_z e * g X e .x_x) = 0 := by
+theorem inverse_v_3_1 (X : Geo K) : sum4 (fun e => gi X .x_z e * g X e .x_x) = 0 := by
   try simp only [sum4, gi_v_3_0, g_v_0_1, gi_v_3_1, g_v_1_1, gi_v_3_2, g_v_2_1, gi_v_3_3, g_v_3_1, Semiring.zero_mul, Semiring.mul_zero, Semiring.add_zero, AddCommMonoid.zero_add, Semiring.one_mul, Semiring.mul_one, Ring.sub_eq_add_neg, neg_zero', Der.zero]
   try (have q0 := X.h_sin0; have q1 := X.h_iv1; have q2 := X.h_iv5; grind (ring := true) (ringSteps := 20000000))
-theorem inversa_v_3_2 (X : Geo K) : sum4 (fun e => gi X .x_z e * g X e .x_y) = 0 := by
+theorem inverse_v_3_2 (X : Geo K) : sum4 (fun e => gi X .x_z e * g X e .x_y) = 0 := by
   try simp only [sum4, gi_v_3_0, g_v_0_2, gi_v_3_1, g_v_1_2, gi_v_3_2, g_v_2_2, gi_v_3_3, g_v_3_2, Semiring.zero_mul, Semiring.mul_zero, Semiring.add_zero, AddCommMonoid.zero_add, Semiring.one_mul, Semiring.mul_one, Ring.sub_eq_add_neg, neg_zero', Der.zero]
   try (have q0 := X.h_sin0; have q1 := X.h_iv1; have q2 := X.h_iv5; grind (ring := true) (ringSteps := 20000000))
-theorem inversa_v_3_3 (X : Geo K) : sum4 (fun e => gi X .x_z e * g X e .x_z) = 1 := by
+theorem inverse_v_3_3 (X : Geo K) : sum4 (fun e => gi X .x_z e * g X e .x_z) = 1 := by
   try simp only [sum4, gi_v_3_0, g_v_0_3, gi_v_3_1, g_v_1_3, gi_v_3_2, g_v_2_3, gi_v_3_3, g_v_3_3, Semiring.zero_mul, Semiring.mul_zero, Semiring.add_zero, AddCommMonoid.zero_add, Semiring.one_mul, Semiring.mul_one, Ring.sub_eq_add_neg, neg_zero', Der.zero]
   try (have q0 := X.h_sin0; have q1 := X.h_iv1; have q2 := X.h_iv5; grind (ring := true) (ringSteps := 20000000))
 def delta : Ix → Ix → K
@@ -393,22 +394,22 @@ def delta : Ix → Ix → K
   | .x_z, .x_z => 1
 theorem inverse_metric (X : Geo K) (a b : Ix) : sum4 (fun e => gi X a e * g X e b) = delta a b := by
   cases a <;> cases b
-  · exact inversa_v_0_0 X
-  · exact inversa_v_0_1 X
-  · exact inversa_v_0_2 X
-  · exact inversa_v_0_3 X
-  · exact inversa_v_1_0 X
-  · exact inversa_v_1_1 X
-  · exact inversa_v_1_2 X
-  · exact inversa_v_1_3 X
-  · exact inversa_v_2_0 X
-  · exact inversa_v_2_1 X
-  · exact inversa_v_2_2 X
-  · exact inversa_v_2_3 X
-  · exact inversa_v_3_0 X
-  · exact inversa_v_3_1 X
-  · exact inversa_v_3_2 X
-  · exact inversa_v_3_3 X
+  · exact inverse_v_0_0 X
+  · exact inverse_v_0_1 X
+  · exact inverse_v_0_2 X
+  · exact inverse_v_0_3 X
+  · exact inverse_v_1_0 X
+  · exact inverse_v_1_1 X
+  · exact inverse_v_1_2 X
+  · exact inverse_v_1_3 X
+  · exact inverse_v_2_0 X
+  · exact inverse_v_2_1 X
+  · exact inverse_v_2_2 X
+  · exact inverse_v_2_3 X
+  · exact inverse_v_3_0 X
+  · exact inverse_v_3_1 X
+  · exact inverse_v_3_2 X
+  · exact inverse_v_3_3 X
 def G_v_0_2_2 (X : Geo K) : K := ((((-1) * (((X.exp0 * X.v_f) * X.cos0) + 1)) * X.v_w) * (X.iv0 ^ 2))
 def G_v_0_3_3 (X : Geo K) : K := ((X.exp0 * X.v_w) * ((X.sin0 * X.v_g) + X.exp0))
 def G_v_1_2_2 (X : Geo K) : K := ((((X.v_f * (((X.exp0 * X.v_f) * X.cos0) + 1)) * X.v_w) * X.sin0) * X.iv0)

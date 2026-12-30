@@ -5,18 +5,20 @@
 | Λ = 0 | Λ ≠ 0 |
 |:---:|:---:|
 | [<img src="images/lambda-zero.png" width="360" alt="First page of the paper on the case Λ = 0">](silent-universes-lambda-zero.pdf) | [<img src="images/lambda-nonzero.png" width="360" alt="First page of the paper on the case Λ ≠ 0">](silent-universes-lambda-nonzero.pdf) |
-| **[Silent universes with Λ = 0 are spatially homogeneous](silent-universes-lambda-zero.pdf)**, 13 pages | **[With Λ ≠ 0, the Van den Bergh–Wylleman solutions are the only inhomogeneous ones](silent-universes-lambda-nonzero.pdf)**, 12 pages |
+| **[Silent universes with Λ = 0 are spatially homogeneous](silent-universes-lambda-zero.pdf)**, 13 pages | **[With Λ ≠ 0, the Van den Bergh–Wylleman solutions are the only inhomogeneous ones](silent-universes-lambda-nonzero.pdf)**, 13 pages |
 
 ## The question and the results
 
-A *silent universe* is a space-time filled with irrotational dust whose magnetic Weyl tensor vanishes, so no signal passes from one dust particle to the next. In 1997 van Elst, Uggla, Lesame, Ellis and Maartens, and independently Sopuerta, conjectured that with Λ = 0 and three distinct tidal eigenvalues (Petrov type I) the only silent universes are those of Bianchi type I. In 2004 Van den Bergh and Wylleman found inhomogeneous ones with Λ > 0, and asked whether there are others.
+A *silent universe* is a space-time filled with irrotational dust whose magnetic Weyl tensor vanishes, so no signal passes from one dust particle to the next. In 1997 van Elst, Uggla, Lesame, Ellis and Maartens, and independently Sopuerta, conjectured that with Λ = 0 and three distinct tidal eigenvalues (Petrov type I) the only silent universes are those of Bianchi type I. In 2004 Van den Bergh and Wylleman found inhomogeneous ones with Λ > 0, and asked whether there are others. Wylleman (2006, 2008) conjectured that there are not.
 
 | Paper | Result |
 |---|---|
 | [Λ = 0](silent-universes-lambda-zero.pdf) | With non-zero density, a silent universe of type I is locally of Bianchi type I: the conjecture of 1997. (The vacuum case is a theorem of Mars, 1999.) |
 | [Λ ≠ 0](silent-universes-lambda-nonzero.pdf) | The only inhomogeneous ones are the two families of Van den Bergh and Wylleman. With Λ < 0, or in vacuum, there are none. |
 
-**Status.** The proofs, the programs and the text were made with Claude, an AI model by Anthropic. **No human expert has reviewed them yet.** We found no earlier published proof of the two results, but the search was not exhaustive and we claim no priority. Corrections are welcome: please open an issue.
+**Status.** The proofs, the programs and the text were made with Claude, an AI model by Anthropic. **No human expert has reviewed them yet.** Corrections are welcome: please open an issue.
+
+**Earlier work.** The two statements are not new: they are the conjectures above. Apostolopoulos and Carot published [a proof](https://arxiv.org/abs/gr-qc/0605130) of the case Λ = 0 in 2007, and say that it extends to Λ ≠ 0 outside degenerate cases. In 2008 [Wylleman](https://arxiv.org/abs/0804.3222) (note 41) wrote that this attempt "contains conceptual mistakes, as will be commented on elsewhere"; we did not find the comment, nor a reply. We read the proof too, and were not able to complete the step that compares type I with a limit of type D. The proofs here are independent of it. We found no other proof, but the search was not exhaustive and we claim no priority.
 
 ## Implications
 
@@ -64,10 +66,16 @@ pip install -r requirements.txt
 | Programs for Λ = 0 | `silent-universes/check/run_all.sh` | 3 minutes |
 | Same, with the Gröbner basis over ℚ | `silent-universes/check/run_all.sh --full` | 30 minutes more |
 | Programs for Λ ≠ 0 (formulas printed in the paper; older proof as an independent confirmation) | `silent-universes-lambda/check/run_all.sh` | 2 minutes |
-| Seven Lean files without libraries | `lean FILE.lean`, for the files in the two `lean/` folders | 30 seconds in all |
+| Seven Lean files without libraries | `lean FILE.lean`, from the main folder, for the files in the two `lean/` folders | 30 seconds in all |
 | **The theorem in Lean** | `lake exe cache get && LEAN_NUM_THREADS=2 lake build`, in `silent-universes-lambda/theorem` | 9 minutes, after Mathlib |
 
-Lean is installed with [elan](https://github.com/leanprover/elan); the project fixes the version. `lake exe cache get` downloads the compiled Mathlib (several GB).
+[Lean](https://lean-lang.org) is a proof assistant: a program that checks every step of a proof written in its language, and refuses it if a step is missing. It is installed with [elan](https://github.com/leanprover/elan), which then downloads the version written in the `lean-toolchain` files (4.37.1):
+
+```bash
+curl https://elan.lean-lang.org/elan-init.sh -sSf | sh     # then open a new terminal
+```
+
+A Lean file without errors is accepted: there may be nothing to read except the list of the axioms. `lake exe cache get` downloads the compiled Mathlib (several GB).
 
 ## What was run for this release
 

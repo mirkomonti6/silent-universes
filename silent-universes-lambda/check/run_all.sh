@@ -1,5 +1,5 @@
 #!/bin/bash
-# about one minute on 4 cores; needs python-flint, sympy and Singular. Results in output/
+# about two minutes on 4 cores; needs python-flint, sympy and Singular. Results in output/
 cd "$(dirname "$0")"; rc=0
 for x in c1_setup c2_constG c3_curve c5_zero c6_formulas "c4_fibre exact" "c4_fibre const"; do set -- $x; python3 $1.py $2 > "output/$1${2:+_$2}.txt" 2>&1 & done; wait
 for a in "32003 7 5" "1000003 11 3"; do

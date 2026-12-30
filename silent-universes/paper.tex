@@ -7,7 +7,7 @@
 \maketitle
 
 \begin{abstract}
-\noindent A \emph{silent universe} is a space-time filled with irrotational dust in which the magnetic part of the Weyl tensor vanishes. No signal, neither sound nor gravitational wave, passes from one dust particle to the next. In 1997 van Elst, Uggla, Lesame, Ellis and Maartens, and independently Sopuerta, conjectured that when the electric part of the Weyl tensor has three distinct eigenvalues (Petrov type I) the only silent universes are the spatially homogeneous ones of Bianchi type I. We prove the conjecture for $\Lambda=0$ and non-zero density. The proof has two parts. The first, by hand, turns the partial differential equations into a purely algebraic question: do certain polynomials in six variables have common zeros of a certain kind? The second answers the question with exact computations over the rational numbers, combined with a multiplicity argument from commutative algebra. The algebra is far too long to check by hand and relies on the programs Singular and FLINT. A second, shorter proof of the algebraic part, which also covers $\mu=0$, is formalised: the proof assistant Lean 4 accepts the theorem for every smooth diagonal metric. That a silent universe of type I has a diagonal metric is proved by hand. The conjecture is not ours; we did not find a published proof.
+\noindent A \emph{silent universe} is a space-time filled with irrotational dust in which the magnetic part of the Weyl tensor vanishes. No signal, neither sound nor gravitational wave, passes from one dust particle to the next. In 1997 van Elst, Uggla, Lesame, Ellis and Maartens, and independently Sopuerta, conjectured that when the electric part of the Weyl tensor has three distinct eigenvalues (Petrov type I) the only silent universes are the spatially homogeneous ones of Bianchi type I. We prove the conjecture for $\Lambda=0$ and non-zero density. The proof has two parts. The first, by hand, turns the partial differential equations into a purely algebraic question: do certain polynomials in six variables have common zeros of a certain kind? The second answers the question with exact computations over the rational numbers, combined with a multiplicity argument from commutative algebra. The algebra is far too long to check by hand and relies on the programs Singular and FLINT. A second, shorter proof of the algebraic part, which also covers $\mu=0$, is formalised: the proof assistant Lean 4 accepts the theorem for every smooth diagonal metric. That a silent universe of type I has a diagonal metric is proved by hand. The conjecture is not ours. A proof was published by Apostolopoulos and Carot in 2007, but its validity has been questioned (Section \ref{sec:known}); the present proof is independent of it.
 \end{abstract}
 
 \tableofcontents
@@ -26,11 +26,13 @@ which are the same at every point. The conjecture says that there are no others.
 
 \paragraph{The conjecture} is stated by van Elst, Uggla, Lesame, Ellis and Maartens \cite{EULEM} and by Sopuerta \cite{Sopuerta}. They found that the constraints generate an endless chain of conditions, and they checked that generic data do not satisfy it.
 
-\paragraph{Partial results.} Mars \cite{Mars} proved the vacuum case $\mu=0$. Wylleman and Van den Bergh \cite{WB} settled the case with three commuting symmetries, and named the size of the polynomials as the obstacle to the general case.
+\paragraph{Partial results.} Mars \cite{Mars} proved the vacuum case $\mu=0$. Wylleman and Van den Bergh \cite{WB} settled the case with a three-dimensional group of isometries, and named the size of the polynomials as the obstacle to the general case.
+
+\paragraph{An earlier published proof.} Apostolopoulos and Carot \cite{AC} state a proof of the conjecture for dust and for vacuum with $\Lambda=0$, and say that it extends to $\Lambda\ne0$ outside degenerate cases. Their argument uses the same chain of constraints up to third order, and then compares a type I solution with a limit of type D. Wylleman \cite[note 41]{W08} wrote in 2008 that the attempt ``contains conceptual mistakes, as will be commented on elsewhere''; we did not find the announced comment, nor a reply. We read the proof too, and were not able to turn the comparison with type D into a complete argument: we do not see why a given type I solution should have such a limit. This is our reading, not a counterexample. The present proof does not use any limit of this kind and is independent of theirs.
 
 \paragraph{With $\Lambda\neq0$ the analogous statement is false.} Van den Bergh and Wylleman \cite{BW} found inhomogeneous silent universes of type I with $\Lambda>0$. So the hypothesis $\Lambda=0$ is essential. The companion paper \cite{Lambda} proves that they are the only ones.
 
-\paragraph{What is added.} A proof for $\Lambda=0$, $\mu\ne0$, without symmetry assumptions. The ideas that make it possible are: (i) the three spatial directions decouple, so one direction with \emph{four} unknowns is enough; (ii) coordinates adapted to type I in which the polynomials become small; (iii) a multiplicity count that handles the one place where the direct computation cannot decide. We did not find a published proof, on the web or on Zenodo. The search was not exhaustive and we do not claim priority.
+\paragraph{What is added.} A proof for $\Lambda=0$, $\mu\ne0$, without symmetry assumptions. The ideas that make it possible are: (i) the three spatial directions decouple, so one direction with \emph{four} unknowns is enough; (ii) coordinates adapted to type I in which the polynomials become small; (iii) a multiplicity count that handles the one place where the direct computation cannot decide. Apart from \cite{AC}, we did not find a published proof, on the web or on Zenodo. The search was not exhaustive and we do not claim priority.
 
 \section{Background and statement}\label{sec:statement}
 
@@ -326,7 +328,7 @@ Let $U\subset\mathbb R^4$ be open, $A_1,A_2,A_3>0$ smooth on $U$, and let the me
 
 \paragraph{What it replaces.} The slice, the blow-ups and the multiplicity count of Step 6 disappear. In the coordinates $(H,b,r,B,G,m)$ one asks whether $G$ is constant. If it is, a few derivatives show that everything depends on one parameter (Step 5 there; Lean: \texttt{caseGconst}). If it is not, the same follows from a computation modulo one prime, made rigorous with a valuation ring (Step 6 there; \texttt{ratio}, \texttt{caseGtrans}). So one is always in the case $\dim Z\le1$ of Step 5, and there the identity \eqref{eq:certB} concludes: it is checked by Lean as it stands (\texttt{curve0}). For $\mu=0$ a similar, smaller identity leaves only the states of Kasner's metric, for which a few lines of algebra give $V=0$; this too is in Lean (\texttt{kasner}, \texttt{fixedPoint}).
 
-\paragraph{What it does not contain.} (i) Steps 1 and 2 up to the diagonal metric: Lemmas \ref{lem:frame} and \ref{lem:gamma}. For $\Lambda=0$ the diagonal form is also Lemma 2 of Mars \cite{Mars}. (ii) That the expressions called curvature in the Lean file are the curvature of the metric; this was checked by an exact symbolic computation. (iii) The last elementary step from ``no gradient'' to \eqref{eq:bianchi}.
+\paragraph{What it does not contain.} (i) Steps 1 and 2 up to the diagonal metric: Lemmas \ref{lem:frame} and \ref{lem:gamma}. The diagonal form is a known result of Barnes and Rowlingson \cite{BR}, quoted by Mars \cite[Lemma 2]{Mars}. (ii) That the expressions called curvature in the Lean file are the curvature of the metric; this was checked by an exact symbolic computation. (iii) The last elementary step from ``no gradient'' to \eqref{eq:bianchi}.
 
 \Disc The two proofs share the reduction and the identity \eqref{eq:certB}, but not the difficult part. Their agreement is a strong check of both.
 
@@ -334,7 +336,7 @@ Let $U\subset\mathbb R^4$ be open, $A_1,A_2,A_3>0$ smooth on $U$, and let the me
 
 \paragraph{What we expect to be new.} As far as our search goes (web and Zenodo, not exhaustive, no claim of priority). A recent paper on the Weyl tensor of Bianchi I universes \cite{Tedesco} starts from a homogeneous metric and does not touch these questions.
 \begin{enumerate}\itemsep2pt
-\item \emph{The general case of the conjecture}: $\Lambda=0$, $\mu\neq0$, no symmetry assumed. In 2006 Wylleman and Van den Bergh still described it as unproven, and we found no later proof. Not new are the conjecture \cite{EULEM,Sopuerta}, the existence of diagonal coordinates and the vacuum case \cite{Mars} and the case with three symmetries \cite{WB}. The chain of conditions of Step 3 is, in other variables, the one that these authors already studied.
+\item \emph{The general case of the conjecture}: $\Lambda=0$, $\mu\neq0$, no symmetry assumed. The statement is not new, and a proof was published in \cite{AC}; for the reasons given in Section \ref{sec:known} we think that a complete proof was still missing. A specialist should judge this point. Also not new are the conjecture \cite{EULEM,Sopuerta}, the existence of diagonal coordinates \cite{BR}, the vacuum case \cite{Mars} and the case with three symmetries \cite{WB}. The chain of conditions of Step 3 is, in other variables, the one that these authors already studied.
 \item \emph{What makes the computation feasible}: one spatial direction at a time with four unknowns, the coordinates $B,G$ adapted to type I, and the multiplicity count of Step 6.
 \item \emph{The explicit identity} \eqref{eq:certB}, which excludes small sets of states and can be checked in seconds.
 \item \emph{A machine-checked proof} of the algebraic part (Section \ref{sec:lean}). We found no other uniqueness theorem for a class of cosmological solutions formalised in a proof assistant.
@@ -377,19 +379,24 @@ Theorem \ref{thm:lean} (diagonal metric, any $\mu$) & Lean\\
 
 ``Lean'' means accepted by the proof assistant Lean 4. The Gr\"obner bases of the first proof were not formalised; the second proof does not need them. ``Reread'' means checked by an independent reader who rebuilt the polynomials and ran the computations again. This work was carried out with Claude, an AI model made by Anthropic, which was used for the proofs, the programs, the text and the rereading. \textbf{No human expert has checked it yet.}
 
+\paragraph{Sources.} We know \cite{Szekeres}, \cite{BR} and \cite{Sopuerta} only through the later papers that quote them, and \cite{MPS,BMP} through their abstracts. What we use of them is history and motivation; the diagonal form of \cite{BR} is proved again in Step 1.
+
 The folder \texttt{check/} contains the programs, the polynomials and the certificate, and \texttt{check/output/} the recorded results; the programs of the second way of Lemma \ref{lem:25} are not included.
 
 \begin{thebibliography}{99}\small
-\bibitem{MPS} S. Matarrese, O. Pantano, D. Saez, General relativistic dynamics of irrotational dust: cosmological implications, Phys. Rev. Lett. 72, 320 (1994). \url{https://doi.org/10.1103/physrevlett.72.320}. Not read.
-\bibitem{BMP} M. Bruni, S. Matarrese, O. Pantano, Dynamics of silent universes, Astrophys. J. 445, 958 (1995). \url{https://doi.org/10.1086/175755}. Not read.
-\bibitem{Szekeres} P. Szekeres, A class of inhomogeneous cosmological models, Commun. Math. Phys. 41, 55 (1975). \url{https://doi.org/10.1007/bf01608547}. Not read.
-\bibitem{EULEM} H. van Elst, C. Uggla, W. M. Lesame, G. F. R. Ellis, R. Maartens, Integrability of irrotational silent cosmological models, Class. Quantum Grav. 14, 1151 (1997). \url{https://doi.org/10.1088/0264-9381/14/5/018}. Abstract only.
-\bibitem{Sopuerta} C. F. Sopuerta, New study of silent universes, Phys. Rev. D 55, 5936 (1997). \url{https://doi.org/10.1103/physrevd.55.5936}. Not read; quoted from later papers.
-\bibitem{Mars} M. Mars, 3+1 description of silent universes: a uniqueness result for the Petrov type I vacuum case, Class. Quantum Grav. 16, 3245 (1999). \url{https://doi.org/10.1088/0264-9381/16/10/315}. Introduction, main theorem and structure of the proof read.
-\bibitem{WB} L. Wylleman, N. Van den Bergh, Petrov type I silent universes with $G_3$ isometry group: the uniqueness result recovered, Class. Quantum Grav. 23, 329 (2006). \url{https://doi.org/10.1088/0264-9381/23/2/004}. Abstract only.
-\bibitem{BW} N. Van den Bergh, L. Wylleman, Silent universes with a cosmological constant, Class. Quantum Grav. 21, 2291 (2004). \url{https://doi.org/10.1088/0264-9381/21/9/006}. Read in part.
+\bibitem{MPS} S. Matarrese, O. Pantano, D. Saez, General relativistic dynamics of irrotational dust: cosmological implications, Phys. Rev. Lett. 72, 320 (1994). \url{https://doi.org/10.1103/physrevlett.72.320}.
+\bibitem{BMP} M. Bruni, S. Matarrese, O. Pantano, Dynamics of silent universes, Astrophys. J. 445, 958 (1995). \url{https://doi.org/10.1086/175755}.
+\bibitem{Szekeres} P. Szekeres, A class of inhomogeneous cosmological models, Commun. Math. Phys. 41, 55 (1975). \url{https://doi.org/10.1007/bf01608547}.
+\bibitem{BR} A. Barnes, R. R. Rowlingson, Irrotational perfect fluids with a purely electric Weyl tensor, Class. Quantum Grav. 6, 949 (1989).
+\bibitem{EULEM} H. van Elst, C. Uggla, W. M. Lesame, G. F. R. Ellis, R. Maartens, Integrability of irrotational silent cosmological models, Class. Quantum Grav. 14, 1151 (1997). \url{https://doi.org/10.1088/0264-9381/14/5/018}.
+\bibitem{Sopuerta} C. F. Sopuerta, New study of silent universes, Phys. Rev. D 55, 5936 (1997). \url{https://doi.org/10.1103/physrevd.55.5936}.
+\bibitem{Mars} M. Mars, 3+1 description of silent universes: a uniqueness result for the Petrov type I vacuum case, Class. Quantum Grav. 16, 3245 (1999). \url{https://doi.org/10.1088/0264-9381/16/10/315}.
+\bibitem{WB} L. Wylleman, N. Van den Bergh, Petrov type I silent universes with $G_3$ isometry group: the uniqueness result recovered, Class. Quantum Grav. 23, 329 (2006). \url{https://doi.org/10.1088/0264-9381/23/2/004}.
+\bibitem{AC} P. S. Apostolopoulos, J. Carot, Uniqueness of Petrov type D spatially inhomogeneous irrotational silent models, Int. J. Mod. Phys. A 22, 1983 (2007). \url{https://arxiv.org/abs/gr-qc/0605130}.
+\bibitem{W08} L. Wylleman, Algebraically general, gravito-electric rotating dust (2008). \url{https://arxiv.org/abs/0804.3222}.
+\bibitem{BW} N. Van den Bergh, L. Wylleman, Silent universes with a cosmological constant, Class. Quantum Grav. 21, 2291 (2004). \url{https://doi.org/10.1088/0264-9381/21/9/006}.
 \bibitem{Lambda} Companion paper, Silent universes of Petrov type I with $\Lambda\neq0$: the Van den Bergh--Wylleman solutions are the only inhomogeneous ones (2026), in the folder \texttt{silent-universes-lambda} of the same repository.
-\bibitem{Tedesco} L. Tedesco, Dynamical Weyl degeneracy in Bianchi I cosmology (2026). \url{https://arxiv.org/abs/2612.33635}. Abstract, introduction and statements read.
-\bibitem{Matsumura} H. Matsumura, Commutative Ring Theory, Cambridge University Press (1986). Standard textbook, quoted from memory.
+\bibitem{Tedesco} L. Tedesco, Dynamical Weyl degeneracy in Bianchi I cosmology (2026). \url{https://arxiv.org/abs/2612.33635}.
+\bibitem{Matsumura} H. Matsumura, Commutative Ring Theory, Cambridge University Press (1986).
 \end{thebibliography}
 \end{document}

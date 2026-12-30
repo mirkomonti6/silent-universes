@@ -67,7 +67,7 @@ pip install -r requirements.txt
 | Same, with the Gröbner basis over ℚ | `silent-universes/check/run_all.sh --full` | 30 minutes more |
 | Programs for Λ ≠ 0 (formulas printed in the paper; older proof as an independent confirmation) | `silent-universes-lambda/check/run_all.sh` | 2 minutes |
 | Seven Lean files without libraries | `lean FILE.lean`, from the main folder, for the files in the two `lean/` folders | 30 seconds in all |
-| **The theorem in Lean** | `lake exe cache get && LEAN_NUM_THREADS=2 lake build`, in `silent-universes-lambda/theorem` | 9 minutes, after Mathlib |
+| **The theorem in Lean** | `lake exe cache get && LEAN_NUM_THREADS=2 lake build`, in `silent-universes-lambda/theorem` | about 10 minutes, after the download |
 
 [Lean](https://lean-lang.org) is a proof assistant: a program that checks every step of a proof written in its language, and refuses it if a step is missing. It is installed with [elan](https://github.com/leanprover/elan), which then downloads the version written in the `lean-toolchain` files (4.37.1):
 
@@ -75,7 +75,7 @@ pip install -r requirements.txt
 curl https://elan.lean-lang.org/elan-init.sh -sSf | sh     # then open a new terminal
 ```
 
-A Lean file without errors is accepted: there may be nothing to read except the list of the axioms. `lake exe cache get` downloads the compiled Mathlib (several GB).
+A Lean file without errors is accepted: there may be nothing to read except the list of the axioms. `lake exe cache get` downloads the compiled Mathlib; the project folder then takes about 8 GB.
 
 ## What was run for this release
 
@@ -89,7 +89,8 @@ On 30 December 2026, from a clean copy of this folder:
 
 **Not repeated, or done differently:**
 
-- Mathlib was compiled from source (v4.37.1, only the modules needed), because the machine could not reach the cache server. So `lake exe cache get` itself was not tested.
+- The Lean project was built twice: with Mathlib (v4.37.1) compiled from source, only the modules needed, and with the compiled Mathlib of `lake exe cache get`. The results are the same.
+- elan was installed with the command above, but its automatic download of Lean 4.37.1 was not tested: the same version was taken from GitHub.
 - The second way to the length 25 in the Λ = 0 paper (reconstruction from 500 primes) was not repeated, and its programs are not included.
 - The steps by hand were reread by AI only.
 

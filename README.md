@@ -1,9 +1,13 @@
 # Silent universes of Petrov type I: uniqueness proofs
 
-**Read the papers (PDF):**
+## The papers (PDF)
 
-- [Silent universes with Λ = 0: they are spatially homogeneous](silent-universes-lambda-zero.pdf)
-- [Silent universes with Λ ≠ 0: the Van den Bergh–Wylleman solutions are the only inhomogeneous ones](silent-universes-lambda-nonzero.pdf)
+| Λ = 0 | Λ ≠ 0 |
+|:---:|:---:|
+| [<img src="images/lambda-zero.png" width="360" alt="First page of the paper on the case Λ = 0">](silent-universes-lambda-zero.pdf) | [<img src="images/lambda-nonzero.png" width="360" alt="First page of the paper on the case Λ ≠ 0">](silent-universes-lambda-nonzero.pdf) |
+| **[Silent universes with Λ = 0 are spatially homogeneous](silent-universes-lambda-zero.pdf)**, 13 pages | **[With Λ ≠ 0, the Van den Bergh–Wylleman solutions are the only inhomogeneous ones](silent-universes-lambda-nonzero.pdf)**, 9 pages |
+
+## The question and the results
 
 A *silent universe* is a space-time filled with irrotational dust whose magnetic Weyl tensor vanishes, so no signal passes from one dust particle to the next. In 1997 van Elst, Uggla, Lesame, Ellis and Maartens, and independently Sopuerta, conjectured that with Λ = 0 and three distinct tidal eigenvalues (Petrov type I) the only silent universes are those of Bianchi type I. In 2004 Van den Bergh and Wylleman found inhomogeneous ones with Λ > 0, and asked whether there are others.
 
@@ -13,6 +17,18 @@ A *silent universe* is a space-time filled with irrotational dust whose magnetic
 | [Λ ≠ 0](silent-universes-lambda-nonzero.pdf) | The only inhomogeneous ones are the two families of Van den Bergh and Wylleman. With Λ < 0, or in vacuum, there are none. |
 
 **Status.** The proofs, the programs and the text were made with Claude, an AI model by Anthropic. **No human expert has reviewed them yet.** We found no earlier published proof of the two results, but the search was not exhaustive and we claim no priority. Corrections are welcome: please open an issue.
+
+## Implications
+
+All of these concern exact solutions with irrotational dust and three distinct tidal eigenvalues, and hold if the proofs are correct.
+
+- **Silence is very restrictive.** If no signal passes between dust particles and the tides have three different strengths, the universe is locally the same everywhere, or it belongs to one of two rigid families that need Λ > 0.
+- **Silent models of this type cannot describe the formation of structures exactly.** The hope of the 1990s was to choose the initial data freely at each point and let each point evolve alone. As an exact statement it fails for three distinct tides. It survives for two equal tides, as in the solutions of Szekeres.
+- **An inhomogeneous model that sets the magnetic Weyl tensor to zero is at best an approximation**, apart from the two families. It can still be a good one: the theorems do not say how good.
+- **The two exceptions leave little freedom.** One direction does not expand at all, and the time dependence of the other two is fixed by Λ alone. The free functions depend on one coordinate each. The density is positive at most in part of the domain.
+- **The exceptions do not approach de Sitter space.** Where the inhomogeneous terms are not zero, at late times the density tends to zero and the tides tend to those of the Nariai space-time.
+
+**What they do not say.** How far from homogeneous a universe can be when the magnetic Weyl tensor is small but not zero is an open question of stability. The papers do not treat it, and they do not concern dust with vorticity or matter with pressure.
 
 ## What is proved, and how
 

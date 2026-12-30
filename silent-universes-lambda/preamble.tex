@@ -1,0 +1,38 @@
+% Preamble shared by the two papers; each folder keeps its own copy.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage{graphicx,xcolor,booktabs,tabularx,longtable,array}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{enumitem,microtype,url}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+% The four parts of every proof step
+\newcommand{\Goal}{\par\smallskip\noindent\textbf{Goal.} }
+\newcommand{\Comp}{\par\smallskip\noindent\textbf{Computation.} }
+\newcommand{\Why}{\par\smallskip\noindent\textbf{Why it is allowed.} }
+\newcommand{\Disc}{\par\smallskip\noindent\textbf{Discussion.} }
+% Level of verification of a statement
+\newcommand{\lev}[1]{\textsf{\small[#1]}}
+\newcommand{\Lean}{\lev{Lean}}
+\newcommand{\Exact}{\lev{Exact computation}}
+\newcommand{\Hand}{\lev{By hand}}
+\newcommand{\Cond}{\lev{Conditional}}
+\newcommand{\Num}{\lev{Numerical}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\curl}{\operatorname{curl}}
+\renewcommand{\div}{\operatorname{div}}
+\newcommand{\half}{\tfrac12}

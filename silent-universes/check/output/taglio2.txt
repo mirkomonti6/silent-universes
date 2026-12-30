@@ -1,0 +1,3 @@
+1. a single condition r0, the same for b=2 and b=3: ok
+   the Codazzi equation of K is preserved: ok
+B2_q0 C2_q3 C2m_qm3 D2_T_qx E2_T_vz F2_Tp_x G2_Tp_z F2m_Tpp_x G2m_Tpp_z H2_b0 L2_T_c1_qx M2_T_c1_vz N2_Tp_c1_x O2_Tp_c1_z N2m_Tpp_c1_x O2m_Tpp_c1_z P2_b0_q0_c1 Q2_b0_q0_c0_v1

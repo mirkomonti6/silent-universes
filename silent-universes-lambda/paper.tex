@@ -1,0 +1,229 @@
+\documentclass[11pt]{article}
+\input{preamble}
+\title{Silent universes of Petrov type I with $\Lambda\neq0$:\\ the Van den Bergh--Wylleman solutions are the only inhomogeneous ones.\\ A proof whose algebraic core is checked in Lean}
+\author{Mirko Monti\\[2pt]\small Independent researcher\\[4pt]\footnotesize Research carried out with Claude, an AI model made by Anthropic.\\\footnotesize Not yet reviewed by a human expert.}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent A \emph{silent universe} is filled with irrotational dust and has vanishing magnetic Weyl tensor, so that no signal passes between dust particles. With $\Lambda=0$ and Petrov type I such universes are spatially homogeneous. With $\Lambda>0$ this is false: in 2004 Van den Bergh and Wylleman found inhomogeneous ones, and left open whether there are others. We prove that there are none. For $\Lambda\ne0$, a silent universe of Petrov type I is locally, on an open dense set, either of Bianchi type I or one of their two explicit metrics. For $\Lambda<0$, and also in vacuum for either sign of $\Lambda\ne0$, it is always of Bianchi type I. The difficult part of the proof is formalised: the proof assistant Lean 4 with the library Mathlib accepts the theorem that a smooth diagonal metric solving the field equations has no spatial gradient at any point of type I where the three expansion eigenvalues are non-zero. The formal theorem holds for every $\Lambda$ and every density; so it also covers the conjecture of 1997 for $\Lambda=0$, treated in the companion paper. What stays by hand is standard geometry (the existence of the diagonal coordinates) and an elementary integration. No human expert has reviewed the paper.
+\end{abstract}
+
+\tableofcontents
+
+\section{The question and the answer}
+
+The companion paper on $\Lambda=0$ \cite{Zero} explains the physical question in plain words. In short: in a silent universe every dust particle evolves on its own, with ordinary differential equations, while Einstein's constraints link neighbouring particles. The two things can rarely be true together.
+
+Units are $8\pi G=c=1$. The equations are $G_{ab}+\Lambda g_{ab}=\mu u_au_b$, $u$ geodesic and without vorticity, magnetic Weyl tensor $H_{ab}=0$. The density $\mu$ may have any sign and may vanish; when $\mu\equiv0$ we speak of a \emph{silent vacuum}. \emph{Type I} means that the electric Weyl tensor $E_{ab}$ has three distinct eigenvalues. Metrics are smooth; analyticity is not assumed.
+
+\begin{theorem}\label{thm:main}
+Let $\Lambda\neq0$, and consider a silent universe of type I. There is an open dense set such that near each of its points the metric is one of the following, with $\lambda=\sqrt\Lambda$ in \textup{(b)} and \textup{(c)}, up to renaming $y,z$ and reversing $t$:
+\begin{itemize}\itemsep2pt
+\item[(a)] Bianchi type I: $-\dd t^2+A_1(t)^2\dd x^2+A_2(t)^2\dd y^2+A_3(t)^2\dd z^2$;
+\item[(b)] $-\dd t^2+\dd x^2+\big(e^{-\lambda t}+f(y)\cos\lambda x\big)^2\dd y^2+\big(e^{\lambda t}+g(z)\sin\lambda x\big)^2\dd z^2$;
+\item[(c)] $-\dd t^2+\dd x^2+\big(e^{-\lambda t}+f(y)\cos\lambda x+h(y)\sin\lambda x\big)^2\dd y^2+e^{2\lambda t}\dd z^2$.
+\end{itemize}
+Cases \textup{(b)}, \textup{(c)} need $\Lambda>0$ and matter. If $\Lambda<0$, or if $\mu\equiv0$, the metric is \textup{(a)} near every point.
+\end{theorem}
+
+Metrics (b) and (c) are the solutions (43) and (45) of Van den Bergh and Wylleman \cite{BW}, who write: it is an open problem whether they are the only ones. We found them again from the proof, without using their derivation. That they solve the equations, for arbitrary functions $f,g,h$, is \Lean; that they are silent was checked by symbolic computation.
+
+\paragraph{The formal theorem.} The core of the proof is the following statement about functions, which Lean accepts. Let $U\subset\R^4$ be open, $A_1,A_2,A_3>0$ smooth on $U$, and let $-\dd t^2+\sum A_a^2\dd x_a^2$ satisfy, at each point of $U$, $R_{0bab}=0$ for $a\ne b$, $R_{00}=\mu/2-\Lambda$ and $R_{aa}=\mu/2+\Lambda$ in the orthonormal frame. Put $k_a=A_a'/A_a$ (a prime is $\partial_t$).
+
+\begin{theorem}[in Lean]\label{thm:lean}
+Let $\Lambda$ be any real number and let $p\in U$ be a point where $A_1''/A_1,A_2''/A_2,A_3''/A_3$ are distinct.
+\begin{enumerate}\itemsep1pt
+\item[(i)] If $k_1k_2k_3\neq0$ at $p$, there is no gradient at $p$: $\partial_aA_b=0$ for $a\neq b$, and $\partial_ak_b=\partial_a(A_b''/A_b)=0$ for all $a,b$.
+\item[(ii)] If there is a gradient at $p$, every neighbourhood of $p$ contains an open set where one $k_a$ vanishes identically.
+\item[(iii)] If $k_a\equiv0$ on an open set of type I, then $\Lambda>0$, and at each of its points $A_b''=-wA_b'$, $A_c''=wA_c'$ with $w^2=\Lambda$; moreover $\mu$ is not identically zero there.
+\item[(iv)] If $\Lambda\le0$, or if $\mu\equiv0$ on $U$, there is no gradient at $p$.
+\end{enumerate}
+\end{theorem}
+
+The off-diagonal equations $R_{ab}=0$ are not even needed. Lean uses only its three standard axioms. The names are in Section \ref{sec:levels}. The conventions for the curvature were compared with a direct symbolic computation of the Riemann tensor for generic $A_a$, and the metrics (b), (c) were checked to satisfy the hypotheses, so the statement is not empty.
+
+\paragraph{Two remarks.} In (c) the names of $y,z$ and the direction of time are chosen to fit. The theorem does not ask $\mu>0$. In (c)
+\[\mu=-\frac{2\lambda^2}{1+e^{\lambda t}(f\cos\lambda x+h\sin\lambda x)},\]
+so the density is positive only where the denominator is negative, and it is negative when $f$ and $h$ are small. In (b) as well it is positive only in part of the domain.
+
+\paragraph{What is known.} The case $\Lambda=0$ was conjectured in 1997 \cite{EULEM,Sopuerta}; vacuum with $\Lambda=0$ is due to Mars \cite{Mars}, the case with three symmetries to Wylleman and Van den Bergh \cite{WB}; the general case with $\mu\ne0$ is treated in \cite{Zero}, and is covered by the formal theorem above. For $\Lambda\neq0$, metrics (b) and (c), and the analysis of the case with one zero expansion eigenvalue, are in \cite{BW}. We found no published uniqueness proof. The search was on the web, not exhaustive, and we claim no priority.
+
+\section{Step 1. From geometry to six numbers}
+
+Let $k_a$ be the eigenvalues of the expansion tensor and $s_a$ those of $S_{ab}=E_{ab}+\frac\mu6h_{ab}$, with $\Sigma=s_1+s_2+s_3=\mu/2$. Put $L=\Lambda/3$. Steps 1 and 2 of \cite{Zero} carry over to $\Lambda\ne0$. The constant $\Lambda$ enters only in the equation for $k_a'$ and in the trace part of the Gauss equation. It disappears from every spatial derivative and from every commutator, and the determinant used there to exclude non-diagonal slices has the same time derivative. So we have a common eigenframe $e_a$, parallel along the particles, spatial coordinates with $h=\sum A_b^2\dd x_b^2$, and
+\begin{equation}\label{eq:evol}
+k_a'=-k_a^2-s_a+L,\qquad s_a'=-k_a\Sigma-(k_b+k_c)s_a+k_bs_c+k_cs_b ,
+\end{equation}
+\begin{equation}\label{eq:cod}
+e_a(k_b)=(k_a-k_b)c_{ab},\qquad e_a(s_b)=(s_a-s_b)c_{ab},\qquad c_{ab}=e_a(\ln A_b),\qquad c_{ab}'=-k_bc_{ab}.
+\end{equation}
+We shall also use the sectional curvatures of the slices, $\kappa_a=s_b+s_c+L-k_bk_c$. (They satisfy $\kappa_a'=-(k_b+k_c)\kappa_a$, which is not needed in the proof.) Note that \eqref{eq:cod} is the same as $\partial_aA_b'=k_a\,\partial_aA_b$.
+
+\Comp Fix the direction $1$ and let $V=(X,Y,c_2,c_3)=(e_1k_1,e_1s_1,c_{12},c_{13})$. These four numbers determine all derivatives of the state along $e_1$. From $[\partial_t,e_1]=-k_1e_1$,
+\begin{equation}\label{eq:V}
+X'=-3k_1X-Y,\quad Y'=-\Sigma X-(2k_1+k_2+k_3)Y-\psi(c_2+c_3),\quad c_b'=-k_bc_b,
+\end{equation}
+with $\psi=(k_1-k_3)(s_1-s_2)+(k_1-k_2)(s_1-s_3)$, and the relations \eqref{eq:cod} stay true in time only if
+\begin{equation}\label{eq:r0}
+(s_2-s_3)X+(k_2-k_3)Y+\psi(c_2-c_3)=0 .
+\end{equation}
+\Exact\ (\texttt{c1\_setup.py}). If $V=0$ in the three directions on an open set, then $k_b$ depends only on $t$ and $A_b$ only on $t,x_b$; so $A_b=\alpha_b(t)\beta_b(x_b)$ and new coordinates give (a). \Hand
+
+In Lean the starting point is the diagonal metric: there \eqref{eq:evol}, \eqref{eq:cod} and \eqref{eq:r0} are derived from the field equations, with no other input.
+
+\begin{proposition}\label{prop:A}
+At a point of type I with $\Lambda\neq0$ and $k_1k_2k_3\ne0$ one has $V=0$. \Lean
+\end{proposition}
+\begin{proposition}\label{prop:B}
+On an open set of type I with $\Lambda\neq0$ where one eigenvalue $k_i$ vanishes identically, the metric is \textup{(b)} or \textup{(c)} on an open dense subset, and $\mu\not\equiv0$.
+\end{proposition}
+
+\noindent\emph{Proof of the theorem from the propositions.} Let $W$ be the open set where $V\ne0$ for at least one direction. By Proposition \ref{prop:A}, $k_1k_2k_3\equiv0$ on $W$, so on an open dense part of $W$ one $k_i$ vanishes on a neighbourhood, and Proposition \ref{prop:B} applies. Off the closure of $W$ the metric is (a). If $\Lambda<0$ or $\mu\equiv0$, then $W$ is empty. \qed
+
+\section{Step 2. One zero eigenvalue: Proposition \ref{prop:B}}
+
+\Comp Say $k_1\equiv0$. Then \eqref{eq:evol} gives $s_1=L$, and $s_1'=0$ gives $k_2(s_3-L)+k_3(s_2-L)=0$. Neither $k_2$ nor $k_3$ vanishes on an open set, otherwise two $k$ and then two $s$ would coincide. So, on an open dense set, $s_2=L+k_2w$ and $s_3=L-k_3w$ for some $w$. The derivative of the relation is $2k_2k_3(w^2-3L)$, hence
+\begin{equation}\label{eq:w}w^2=3L=\Lambda .\end{equation}
+So $\Lambda>0$ and $w$ is a constant; exchanging the names $2$ and $3$, take $w=\lambda$. \Exact\ (\texttt{c5\_zero.py}).
+
+\Comp Now $A_b''/A_b=k_b'+k_b^2=L-s_b$ gives $A_2''=-\lambda A_2'$, $A_3''=\lambda A_3'$, $A_1'=0$. Thus $A_2=a_2+b_2e^{-\lambda t}$ and $A_3=a_3+b_3e^{\lambda t}$, with $b_2,b_3\ne0$ independent of $t$. Use $\partial_aA_b'=k_a\partial_aA_b$:
+\begin{itemize}\itemsep1pt
+\item $a=1$: $\partial_1b_2=\partial_1b_3=0$. \quad $b=1$: $k_a\partial_aA_1=0$, so $A_1=A_1(x_1)$, and we choose $A_1=1$, $x_1=x$.
+\item $a=2,b=3$: it says $\partial_2A_3=\gamma A_2$ with $\gamma$ independent of $t$. The left side contains $1,e^{\lambda t}$ and the right side $1,e^{-\lambda t}$, so $\gamma b_2=0$, $\gamma=0$ and $\partial_2A_3=0$. In the same way $\partial_3A_2=0$.
+\end{itemize}
+So $A_2$ depends on $t,x,y$ and $A_3$ on $t,x,z$; choosing $y$ and $z$ (and, if needed, the overall sign of $A_2$, $A_3$) we have $b_2=b_3=1$. The sectional curvatures of the slices are $\kappa_2=-\partial_x^2A_3/A_3$, $\kappa_3=-\partial_x^2A_2/A_2$, $\kappa_1=-\partial_xA_2\,\partial_xA_3/(A_2A_3)$. Compare with $\kappa_a=s_b+s_c+L-k_bk_c$:
+\[\partial_x^2a_2=-\lambda^2a_2,\qquad\partial_x^2a_3=-\lambda^2a_3,\qquad\partial_xa_2\,\partial_xa_3=-\lambda^2a_2a_3 .\]
+If $a_2$ and $a_3$ are both non-zero, the third equation says that their phases differ by a quarter of a period; the phase is then the same for every $y$ and $z$, and a shift of $x$ gives (b). If one of them vanishes on an open set, we get (c), up to $t\to-t$ and the exchange of $y$ and $z$ when it is $a_2$. \Hand\ That (b) and (c) are solutions is \Lean.
+
+\Comp \textbf{No vacuum here.} Let $k_1\equiv0$, $\mu\equiv0$, and write $x_a=A_a''/A_a$. Then $x_1=0$ and $x_2+x_3=\Lambda$. As $e_b(k_1)=k_bc_{b1}$, also $c_{21}=c_{31}=0$. By \eqref{eq:cod}, $e_1(x_b)=-x_bc_{1b}$, so the derivative of $x_2+x_3=\Lambda$ is $x_2c_{12}+x_3c_{13}=0$. The Gauss equation gives $e_1(c_{1b})=-c_{1b}^2-\Lambda+x_b$. One more derivative and a substitution give
+\[(x_2c_{12})^2\,\Lambda+(x_2x_3)^2=0 .\]
+With $\Lambda>0$ this forces $x_2x_3=0$, against type I (all $x_a$ distinct and $x_1=0$). \Lean\ \qed
+
+\section{Step 3. Proposition \ref{prop:A} becomes algebra}\label{sec:alg}
+
+\Comp \textbf{A field instead of functions.} Suppose that at some point $V\ne0$ while all the quantities assumed non-zero are non-zero. In the ring of smooth functions their product $g$ is not zero, so some \emph{minimal} prime ideal $\mathfrak p$ does not contain $g$. The ring has no nilpotent elements; so its localisation at $\mathfrak p$ is a field $\mathbb K$, and $\partial_t$ and $e_1$ pass to derivations of $\mathbb K$. All identities survive, and in $\mathbb K$ every quantity is either zero or invertible. From here on we work in $\mathbb K$. This replaces the usual ``restrict to a smaller open set where the relevant functions do not vanish'', and no analyticity is needed.
+
+\Comp \textbf{Coordinates.} Put $k_1=H+2b$, $k_{2,3}=H-b\pm q$, $R=q^2/3$, $m=\Sigma/3=\mu/6$ and, with $\sigma_a=k_a-H$,
+\[s_a-m=B\sigma_a+G\big(\sigma_a^2-\tfrac13(\sigma_1^2+\sigma_2^2+\sigma_3^2)\big).\]
+The flow \eqref{eq:evol} is polynomial in $(H,b,R,B,G,m,L)$ and homogeneous with weights $1,1,2,1,0,2,2$. For example $m'=-3Hm$ and $G'=3BG+4B+GH$. Type I gives $R\ne0$ and $P=9b^2-3R\neq0$.
+
+\Comp \textbf{Tower.} Solve \eqref{eq:r0} for $Y$. Now $V$ has three components. Its evolution \eqref{eq:V} must respect the constraint; this is a linear condition $C_1\cdot V=0$, and so are its time derivatives $C_2,C_3$. If $V\neq0$, then $\det(C_1,C_2,C_3)=0$. Divided by $P^3$, it is a polynomial $F_0$ of weight $6$ with $231$ terms. So $F_0=0$ and all its time derivatives vanish too; $F_1,\dots,F_4$ (those of order one to four) are enough. \Lean
+
+We show that $F_0=\dots=F_4=0$ leaves so few states that they form a curve, up to scale, and then that curves are impossible. ``Up to scale'' means: after dividing each quantity by the power of a common length given by its weight.
+
+\section{Step 4. If everything depends on one parameter, then $V=0$}
+
+Suppose that, up to scale, all the variables, $L$ included, are algebraic functions of one element $u$ of $\mathbb K$ (and of constants).
+
+\Comp Let $\delta=e_1-\frac{e_1(u)}{u'}\,\partial_t$, or $\delta=\partial_t$ if $u'=0$. Then $\delta u=0$, so $\delta$ kills everything algebraic over $u$. It also kills $L$; as $L\neq0$ is one of the variables, $\delta$ kills the scale too, hence the whole state. \emph{This is the only point where $\Lambda\ne0$ is used}; Section \ref{sec:zero} says what replaces it when $\Lambda=0$. There are two cases.
+
+\Comp \textbf{The state is constant in time.} From $e_1(k_b)=(k_1-k_b)c_b$ and $[\partial_t,e_1]=-k_1e_1$ one gets $(k_1-k_b)^2c_b=0$, so $c_2=c_3=0$. Then $Y=-2k_1X$ and \eqref{eq:r0} becomes $(k_2-k_3)(2k_1+k_2+k_3)X=0$. If $X\neq0$ then $2k_1=-(k_2+k_3)$, and its derivative along $e_1$ is $X=0$. \Lean
+
+\Comp \textbf{The state moves.} Then $e_1(\cdot)=\tau\,(\cdot)'$ on every function of the state, and the commutator gives $\tau'=-k_1\tau$. If $\tau=0$ then $V=0$. Otherwise put $c_2=\tau p$, $c_3=\tau\bar p$. Then
+\[k_2'=p\,(k_1-k_2),\qquad p'=p\,(k_1-k_2)\quad\Longrightarrow\quad (k_2-p)'=0,\]
+and the same for $k_3,\bar p$. This is the key: along the curve $k_2=p+d$ and $k_3=\bar p+e$ with $d,e$ \emph{constants}. Write $a=k_1$. The equations for $s_2'$ and $s_3'$ are linear in $a'$ and $L$. Solving them, $L'=0$ becomes a polynomial identity in $(a,p,\bar p,d,e)$ with a factor of degree $4$ and $36$ terms. Its time derivatives, combined with explicit multipliers, give $p=\bar p=0$; the degenerate cases (vanishing determinant, $p+\bar p=0$, $d+e=0$, one of $p,\bar p$ zero) are treated one by one. \Lean
+
+\Comp \textbf{The last case.} If $p=\bar p=0$, then $k_2,k_3$ are constant and $s_b=L-k_b^2$ for $b=2,3$. The equations for $s_2',s_3'$ give $2s_1=2(k_2+k_3)k_1+k_2^2+k_2k_3+k_3^2-L$. Its derivative is a relation $k_1C+2k_2k_3(k_2+k_3)=0$ with $C$ constant. Since $k_1'\ne0$, $C=0$, so $k_2+k_3=0$, and then $s_2=s_3$: impossible. \Lean
+
+\section{Step 5. $G$ constant}
+
+Let $G$ be algebraic over $\mathbb Q$, so $G'=e_1(G)=0$. We show that everything depends on one parameter. \Lean
+
+\begin{itemize}\itemsep2pt
+\item $G=0$ gives $B=0$ and $m=0$: the three $s_a$ coincide.
+\item $B=0$: then $H=0$, and $H'=B'=0$ give $L$ and $m$ as functions of $b,R$. The parameter is $b/q$.
+\item $3G+4=0$: then $H=0$, and $H'=0$, $L'=0$ and one more derivative give $L$, $B$, $m$. The parameter is again $b/q$.
+\item $G=-1$: here $B=H$ and the slices are flat, $\kappa_a=0$. A short computation by hand gives first $Y=(k_2+k_3-k_1)X$ and then $(k_1-k_2)(k_1-k_3)X=0$. So $V=0$ at once.
+\item Otherwise put $B=Gy$, so $H=-(3G+4)y$. Three successive derivatives give $L$, then $m$, then a relation
+\[A_2(\beta)\rho^2+A_1(\beta)\rho+A_0(\beta)=0,\qquad\beta=b/y,\quad\rho=R/y^2,\]
+where $A_2=-9Q\,(Q\beta^2+4(G+2)\beta+6G^2+14G+8)$ and $Q=6G^2+23G+18$. If $A_1$ and $A_2$ are not both zero, $\rho$ is algebraic over $\beta$. If both are zero, then $\beta$ is algebraic over $G$: when $Q\neq0$ by $A_2$, when $Q=0$ because $A_1$ reduces to $(90G+108)\beta+37G-18$ and $90G+108\ne0$.
+\end{itemize}
+
+\section{Step 6. The general case, with the help of a prime}\label{sec:prime}
+
+Let $G$ be transcendental over $\mathbb Q$. We show that $b^2/H^2$, $R/H^2$, $B^2/H^2$, $m/H^2$ are algebraic over $\mathbb Q(G)$; differentiating $R/H^2$ in time, so is $L/H^2$, and Step 4 applies with $u=G$. \Lean
+
+\Comp \textbf{The idea.} Suppose not. Then for one of the four numbers $x\in\{b^2,R,B^2,m\}$, $x\neq0$, the ratio $t=H^2/x$ is either zero or independent of $G$. So no polynomial relation with integer coefficients prevents us from ``setting'' $G=7$, $t=0$ and working modulo the prime $p=32003$. In precise terms, there is a valuation ring $\mathcal O$ of the algebraic closure of $\mathbb K$ in whose residue field $p=0$, $G=7$ and $t=0$. An element of $\mathcal O$ whose residue is zero will be called \emph{small}.
+
+\Comp \textbf{Residue points.} Rescale so that the largest of $b,\sqrt R,B,\sqrt m$ becomes $1$. Then these four quantities are in $\mathcal O$, not all small, and $H$ is small. If $L$ is in $\mathcal O$ too, the residues are a common zero of $F_0,\dots,F_4$ at $G=7$, $H=0$ modulo $p$. Explicit certificates (sums of multiples) show that it lies in one of five families:
+{\small\begin{align*}
+\mathcal C_1&:\ R=m=0,\ B=-Gb; & \mathcal C_2&:\ m=0,\ R=3b^2,\ B=2Gb;\\
+\mathcal F_1&:\ H=-2b,\ B=-Gb, & L&=G^2R,\ m=L+2GR\ \ (k_1=0);\\
+\mathcal F_{23}&:\ 3R=(H-b)^2,\ 2B=GH,\!\! & 12L&=G^2(4b-H)^2,\ 6(m-L)=G(4b-H)^2\ (k_2k_3=0);\\
+\mathcal F_4&:\ H=-2b,\ R=3b^2, & 3L&=(B-2Gb)^2,\ m=L-2b(B-2Gb)\quad(k_1=0,\ P=0).
+\end{align*}}
+If instead $1/L$ is small, one uses the coefficients of the highest powers of $L$; the outcome is $\mathcal C_1$, $\mathcal C_2$ or a set $\mathcal E$: $b=B=0$, $2m=GR$.
+
+\Comp \textbf{Near each family.} None of these is yet a contradiction: the true state could be \emph{close} to a family without being on it. Take the equations of the family; on the true state their left sides are small numbers. Let $\epsilon$ be the largest in the sense of $\mathcal O$, and divide by it. The $F_i$ vanish on the families to order one ($\mathcal F_{23},\mathcal F_4,\mathcal E$) or two ($\mathcal C_1,\mathcal C_2,\mathcal F_1$), as identities with integer coefficients. Dividing $F_i=0$ by $\epsilon$ or $\epsilon^2$ and taking residues, the ratios satisfy the leading forms. A last set of certificates modulo $p$ shows that the leading forms of $F_0,\dots,F_3$ have only the zero solution. But one ratio is $1$. The only way out is that all the small numbers are exactly zero, and then the state is \emph{on} the family: $R=0$ on $\mathcal C_1$, $P=0$ on $\mathcal C_2$ and $\mathcal F_4$, $k_1=0$ on $\mathcal F_1$, $k_2k_3=0$ on $\mathcal F_{23}$, $1/L=0$ on $\mathcal E$. All are excluded. \qed
+
+\Disc A computation modulo a prime is normally an indication, not a proof, because a solution can disappear or run to infinity when reduced. Here nothing is lost: $\mathcal O$ contains the rescaled state, and the second part of the argument follows the state wherever it lands. One prime and one value of $G$ are enough. The families $\mathcal F_1,\mathcal F_{23}$ are the states of Step 2, the true inhomogeneous solutions; the method sees them, as it must.
+
+\section{The same proof for $\Lambda=0$}\label{sec:zero}
+
+Steps 3, 5 and 6 do not use the value of $\Lambda$. Only Step 4 changes, because with $L=0$ nothing fixes the scale. All of this section is \Lean.
+
+\Comp \textbf{Flow and scaling.} The derivation $\delta$ of Step 4 still kills every ratio of weight zero. So it acts on the state as a change of scale: $\delta k_a=\sigma k_a$, $\delta s_a=2\sigma s_a$. If $u'\neq0$ this means $e_1=\tau\,\partial_t+(\text{scaling by }\sigma)$ on the state. The relations \eqref{eq:cod} and \eqref{eq:r0} are then three linear homogeneous equations for $(\tau,\sigma)$. If $V\ne0$, their $2\times2$ minors vanish, with all their time derivatives.
+
+\Comp \textbf{With matter.} An explicit identity of weight $18$, found for \cite{Zero}, writes $\mu$ times a product of differences $s_a-s_b$ as a combination of three minors and of their first four derivatives. So $V=0$.
+
+\Comp \textbf{Without matter.} A second identity, of weight $16$, and a few lines of algebra leave only the states with $k_a'=-(k_1+k_2+k_3)k_a$: those of Kasner's metric. The same states appear when $u'=0$.
+
+\Comp \textbf{Kasner states.} Put $\epsilon=e_1(k_1+k_2+k_3)$. The commutator $[\partial_t,e_1]=-k_1e_1$ gives $(k_1-k_b)^2c_b=-\epsilon k_b$ for $b=2,3$. Substituting in \eqref{eq:r0} leaves $\epsilon\,k_1(k_2-k_3)=0$. So $\epsilon=0$, then $c_2=c_3=0$ and $V=0$. \qed
+
+\Disc If one $k_a$ vanishes on an open set, Theorem \ref{thm:lean} (iii) gives $\Lambda>0$. So for $\Lambda=0$ there is no exception at all.
+
+\section{What is certain and what is not}\label{sec:levels}
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}XX@{}}\toprule
+Statement & Level\\\midrule
+Theorem \ref{thm:lean} (i) & Lean: \texttt{SilentDust.no\_gradient}\\
+Theorem \ref{thm:lean} (ii) & Lean: \texttt{SilentDust.alternative}\\
+Theorem \ref{thm:lean} (iii) & Lean: \texttt{SilentDust.zero\_case}, \texttt{zero\_pos}, \texttt{vacuum\_zero}\\
+Theorem \ref{thm:lean} (iv) & Lean: \texttt{SilentDust.nonpositive}, \texttt{SilentDust.vacuum}\\
+Metrics (b) and (c) are dust with $\Lambda=\lambda^2$, any $f,g,h$ & Lean (field equations)\\
+Metrics (b) and (c) are silent & Exact computation\\
+The curvature formulas used in Theorem \ref{thm:lean} are those of the metric & Exact computation\\
+A silent universe of type I has diagonal coordinates (Step 1) & By hand, from \cite{Zero}\\
+No gradient implies Bianchi I (Step 1) & By hand, elementary\\
+From (iii) to the explicit metrics (Step 2) & By hand, elementary integration\\
+\textbf{Theorem \ref{thm:main}} & \textbf{Lean for the algebra; geometry and integration by hand}\\\bottomrule
+\end{tabularx}
+\end{center}
+
+So Theorem \ref{thm:main} \emph{as a whole} is not a Lean theorem: Lean takes the diagonal metric as its starting point. The Lean project is in \texttt{theorem/}, with instructions to rebuild it. The large polynomial identities are verified by the Lean kernel itself, by evaluating both sides at one large integer point chosen so that two different polynomials of the given size cannot agree there; no external program is trusted.
+
+The formal theorem was first proved for $\Lambda\neq0$ only; Section \ref{sec:zero} was added later. An earlier, unpublished version of this paper had a longer Step 6, with four slices and multiplicities, and Gr\"obner bases in Step 4. Its programs are still in \texttt{check/} as an independent confirmation, together with the recomputation of a second AI reader. This work was carried out with Claude, an AI model made by Anthropic. \textbf{No human expert has checked it yet.} The parts to read first are the three lines ``by hand'' in the table and the definition \texttt{SilentDust} in \texttt{theorem/Mm/Smooth.lean}.
+
+\section{Discussion: what we expect to be new, and what it implies}\label{sec:new}
+
+\paragraph{What we expect to be new.} As far as our search goes (web, not exhaustive, no claim of priority). A recent paper on the Weyl tensor of Bianchi I universes \cite{Tedesco} starts from a homogeneous metric and does not touch these questions.
+\begin{enumerate}\itemsep2pt
+\item \emph{The answer to the open problem of \cite{BW}}: with $\Lambda\ne0$ there is no other inhomogeneous silent universe of type I. Not new are the two metrics and the treatment of the case with one zero eigenvalue, which are in \cite{BW}.
+\item \emph{The negative and the vacuum case}: Bianchi I for every $\Lambda<0$, and for silent vacuum with $\Lambda\neq0$ of either sign. The known vacuum theorem, for $\Lambda=0$, is in \cite{Mars}; the formal proof covers it again.
+\item \emph{A machine-checked proof} of the central step. We found no other uniqueness theorem for a class of cosmological solutions formalised in a proof assistant.
+\item \emph{Two tools}: the constants $k_2-p$, $k_3-\bar p$ along a curve of states (Step 4), and the exact use of one prime with a valuation ring in an integrability problem (Step 6). The ingredients are standard; we have not seen this combination here.
+\end{enumerate}
+
+\paragraph{What it implies.}
+\begin{itemize}\itemsep2pt
+\item Silent models with three different tides cannot describe the formation of structures, with or without a cosmological constant: either the universe is the same everywhere, or it belongs to two rigid families.
+\item In the two families one direction does not expand at all, and the rate of the other two is fixed by $\Lambda$ alone. There is no parameter to adjust to a realistic distribution of matter: the free functions $f,g,h$ depend on one coordinate each.
+\item The exceptions do not approach de Sitter space. In (b) and (c), where $f\cos\lambda x$ (in (c), $f\cos\lambda x+h\sin\lambda x$) is not zero, for $t\to+\infty$ the density tends to zero and the three numbers $A_a''/A_a$ tend to $0,0,\Lambda$, not to $\Lambda/3$ each. These are the values of the Nariai space-time, the product of a two-dimensional de Sitter space and a sphere. This is an elementary remark \Hand; we did not look for it in the literature. It does not contradict the theorems on isotropisation, which concern homogeneous universes with other hypotheses.
+\item So, apart from the two families, $H_{ab}$ cannot vanish on a region with three distinct tides unless that region is homogeneous. How small $H_{ab}$ can be is a question of stability that this paper does not touch.
+\end{itemize}
+
+\paragraph{What remains open.} A formal proof of Step 1 from the definition of a silent space-time; the integration of Step 2 in Lean.
+
+\begin{thebibliography}{99}\small
+\bibitem{Zero} Silent dust universes of Petrov type I with $\Lambda=0$ are spatially homogeneous: a computer-assisted proof. Companion paper (2026), folder \texttt{silent-universes} of the same repository.
+\bibitem{BW} N. Van den Bergh, L. Wylleman, Silent universes with a cosmological constant, Class. Quantum Grav. 21, 2291 (2004). \url{https://arxiv.org/abs/gr-qc/0402125}. Read in part.
+\bibitem{EULEM} H. van Elst, C. Uggla, W. M. Lesame, G. F. R. Ellis, R. Maartens, Integrability of irrotational silent cosmological models, Class. Quantum Grav. 14, 1151 (1997). \url{https://doi.org/10.1088/0264-9381/14/5/018}. Abstract only.
+\bibitem{Sopuerta} C. F. Sopuerta, New study of silent universes, Phys. Rev. D 55, 5936 (1997). \url{https://doi.org/10.1103/physrevd.55.5936}. Not read; quoted from later papers.
+\bibitem{Mars} M. Mars, 3+1 description of silent universes: a uniqueness result for the Petrov type I vacuum case, Class. Quantum Grav. 16, 3245 (1999). \url{https://arxiv.org/abs/gr-qc/9909089}. Introduction, main theorem and structure of the proof read.
+\bibitem{WB} L. Wylleman, N. Van den Bergh, Petrov type I silent universes with $G_3$ isometry group: the uniqueness result recovered, Class. Quantum Grav. 23, 329 (2006). \url{https://arxiv.org/abs/gr-qc/0508092}. Abstract only.
+\bibitem{Tedesco} L. Tedesco, Dynamical Weyl degeneracy in Bianchi I cosmology (2026). \url{https://arxiv.org/abs/2612.33635}. Abstract, introduction and statements read.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,9 @@
+ok     row r_0: two programs agree
+ok     row r_1: two programs agree
+ok     row r_2: two programs agree
+ok     row r_3: two programs agree
+ok     row r_4: two programs agree
+ok     row r_5: two programs agree
+ok     row r_6: two programs agree
+ok     JA_new.txt equals the recomputed generators
+ok     f21_aff.txt (12 polynomials) is JA_new.txt with b=1, H=3, r=2-m

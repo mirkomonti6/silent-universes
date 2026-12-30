@@ -1,0 +1,14 @@
+# Needs Mathlib. Build: lake exe cache get, then LEAN_NUM_THREADS=2 lake build (about 10 minutes on 4 cores).
+name = "mm"
+defaultTargets = ["Mm"]
+allowNonModules = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Mm"
+globs = ["Mm.+"]

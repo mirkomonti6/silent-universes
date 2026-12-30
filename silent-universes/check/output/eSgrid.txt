@@ -1,0 +1,13 @@
+rows 120 columns 46 degree bound of the minors: in H 164 in r 158
+H0 0 points 159 largest rank so far 31 seconds 1
+H0 16 points 2703 largest rank so far 31 seconds 13
+H0 32 points 5247 largest rank so far 31 seconds 24
+H0 48 points 7791 largest rank so far 31 seconds 36
+H0 64 points 10335 largest rank so far 31 seconds 51
+H0 80 points 12879 largest rank so far 31 seconds 68
+H0 96 points 15423 largest rank so far 31 seconds 81
+H0 112 points 17967 largest rank so far 31 seconds 96
+H0 128 points 20511 largest rank so far 31 seconds 110
+H0 144 points 23055 largest rank so far 31 seconds 128
+H0 160 points 25599 largest rank so far 31 seconds 141
+DONE: grid 165 x 159 largest rank 31 <= 31 at all points

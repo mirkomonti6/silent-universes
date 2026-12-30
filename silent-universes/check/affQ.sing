@@ -1,0 +1,6 @@
+ring A=0,(B,G,m),dp;
+execute("ideal j="+read("f21_aff.txt")+";");
+int T=rtimer; option(redSB); ideal s=std(j); "over Q: dim",dim(s),"length",vdim(s),"time",rtimer-T;
+int kk; for(kk=1;kk<=12;kk++){ if(reduce(B^kk,s)==0 and reduce(G^kk,s)==0 and reduce(m^kk,s)==0){ "B^k, G^k, m^k in the ideal for k =",kk; break;} }
+write(":w affQ_GB.txt",s);
+quit;

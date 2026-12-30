@@ -1,0 +1,16 @@
+__pycache__/
+.lake/
+venv/
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+silent-universes/check/charts/
+silent-universes/check/*.ms
+silent-universes/check/hB.sing
+silent-universes/check/R.pkl
+silent-universes/check/JA_new_check.txt
+silent-universes/check/affQ_GB.txt
+silent-universes-lambda/check/second_reader/*.pkl

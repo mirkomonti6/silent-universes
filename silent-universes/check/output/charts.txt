@@ -1,0 +1,38 @@
+B2_q0: dim -1 length 0
+time 0 s
+C2_q3: dim -1 length 0
+time 0 s
+C2m_qm3: dim -1 length 0
+time 0 s
+D2_T_qx: dim -1 length 0
+time 0 s
+E2_T_vz: dim -1 length 0
+time 0 s
+F2_Tp_x: dim -1 length 0
+time 0 s
+F2m_Tpp_x: dim -1 length 0
+time 0 s
+G2_Tp_z: dim -1 length 0
+time 0 s
+G2m_Tpp_z: dim -1 length 0
+time 0 s
+H2_b0: dim -1 length 0
+time 0 s
+L2_T_c1_qx: dim -1 length 0
+time 0 s
+M2_T_c1_vz: dim -1 length 0
+time 0 s
+N2_Tp_c1_x: dim -1 length 0
+time 0 s
+N2m_Tpp_c1_x: dim -1 length 0
+time 0 s
+O2_Tp_c1_z: dim -1 length 0
+time 0 s
+O2m_Tpp_c1_z: dim -1 length 0
+time 0 s
+P2_b0_q0_c1: dim 0 length 9
+points (v): polynomial e[1]=y9-27y7+243y5-729y3
+radical contains y*(y^2-9): 1
+time 0 s
+Q2_b0_q0_c0_v1: dim -1 length 0
+time 0 s

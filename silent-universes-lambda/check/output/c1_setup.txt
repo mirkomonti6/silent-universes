@@ -1,0 +1,21 @@
+ok  r'=2qq'
+ok  k1' = -k^2-s+L
+ok  s1' = -k S-(kb+kc)s+kb sc+kc sb
+ok  k2' = -k^2-s+L
+ok  s2' = -k S-(kb+kc)s+kb sc+kc sb
+ok  k3' = -k^2-s+L
+ok  s3' = -k S-(kb+kc)s+kb sc+kc sb
+ok  (s2-s3)=(k2-k3) gb
+ok  (s1-s2)(s1-s3)=P tI
+ok  psi=(s1-s2)(k1-k3)+(s1-s3)(k1-k2)
+ok  kappa1' = -(kb+kc) kappa
+ok  kappa2' = -(kb+kc) kappa
+ok  kappa3' = -(kb+kc) kappa
+ok  21 generators; F0 has 231 terms
+ok  all generators are weighted homogeneous
+ok  X' = -3k1 X - Y
+ok  Y' = -S X - (2k1+k2+k3) Y - psi (c2+c3)
+ok  (e1 k2)' : consistent with Codazzi, no new condition
+ok  (e1 s2)' : exactly the condition r0 = (s2-s3)X+(k2-k3)Y+psi(c2-c3) = 0
+ok  (e1 k3)' : consistent with Codazzi, no new condition
+ok  (e1 s3)' : exactly the condition r0 = (s2-s3)X+(k2-k3)Y+psi(c2-c3) = 0

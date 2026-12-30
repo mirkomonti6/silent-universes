@@ -1,0 +1,16 @@
+S3 65521 13 8 own
+L0 dim -1
+aff dim 1
+isolated dim 0 vdim 18
+fam1 vdim 2 singular pts dim -1
+fam2 vdim 4 singular pts dim -1
+fam3 vdim 4 singular pts dim -1
+all isolated points in families: 1
+local lengths: F1 10 F23 4 F4 4
+pairwise disjoint -1-1-1
+C1 inf=0 min order 2 only zero: 1 dim 2
+C2 inf=0 min order 2 only zero: 1 dim 2
+C1 inf=1 min order 2 only zero: 1 dim 1
+C2 inf=1 min order 2 only zero: 1 dim 1
+E inf=1 min order 1 only zero: 1 dim 1
+P directions outside C1,C2,E: dim -1

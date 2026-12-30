@@ -1,0 +1,4 @@
+ok     the three minors are generators 0, 5, 10 of GB.pkl
+ok     generators 1-4, 6-9, 11-14 are their successive derivatives
+ok     the certificate uses only generators 0-14 (it uses [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14])
+ok     sum c_i G_i = m v^2 (9c^2 - v^2)^3 exactly over Q

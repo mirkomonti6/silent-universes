@@ -1,0 +1,2 @@
+ok  b=1, over Q(G): empty
+ok  b=0: B=0 (then s2=s3), excluded

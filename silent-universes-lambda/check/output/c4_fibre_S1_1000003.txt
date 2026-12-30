@@ -1,0 +1,11 @@
+    slice S1, p=1000003, G=11, c=3: 2 curve components, 0 point at infinity component(s), 3 isolated point classes
+ok  isolated point of degree 1: simple point of family 1, multiplicity 5
+ok  isolated point of degree 2: simple point of family 4, multiplicity 1
+ok  isolated point of degree 2: simple point of family 2/3, multiplicity 1
+ok  degree in L does not drop at G=G0 mod p
+ok  C1: leading forms have only the zero solution   [GOOD 1 1]
+ok  C2: leading forms have only the zero solution   [GOOD 1 1]
+ok  C1 with L->infinity: leading forms have only the zero solution   [GOOD 1 0]
+ok  C2 with L->infinity: leading forms have only the zero solution   [GOOD 1 0]
+ok  E3 with L->infinity: leading forms have only the zero solution   [GOOD 1 0]
+ok  directions at infinity: only C1, C2, E3 (3 components)

@@ -1,0 +1,392 @@
+\documentclass[11pt]{article}
+\input{preamble}
+\title{Silent dust universes of Petrov type I with $\Lambda=0$\\ are spatially homogeneous: a computer-assisted proof,\\ and a second proof checked in Lean}
+\author{Mirko Monti\\[2pt]\small Independent researcher\\[4pt]\footnotesize Research carried out with Claude, an AI model made by Anthropic.\\\footnotesize Not yet reviewed by a human expert.}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent A \emph{silent universe} is a space-time filled with irrotational dust in which the magnetic part of the Weyl tensor vanishes. No signal, neither sound nor gravitational wave, passes from one dust particle to the next. In 1997 van Elst, Uggla, Lesame, Ellis and Maartens, and independently Sopuerta, conjectured that when the electric part of the Weyl tensor has three distinct eigenvalues (Petrov type I) the only silent universes are the spatially homogeneous ones of Bianchi type I. We prove the conjecture for $\Lambda=0$ and non-zero density. The proof has two parts. The first, by hand, turns the partial differential equations into a purely algebraic question: do certain polynomials in six variables have common zeros of a certain kind? The second answers the question with exact computations over the rational numbers, combined with a multiplicity argument from commutative algebra. The algebra is far too long to check by hand and relies on the programs Singular and FLINT. A second, shorter proof of the algebraic part, which also covers $\mu=0$, is formalised: the proof assistant Lean 4 accepts the theorem for every smooth diagonal metric. That a silent universe of type I has a diagonal metric is proved by hand. The conjecture is not ours; we did not find a published proof.
+\end{abstract}
+
+\tableofcontents
+
+\section{The question in plain words}
+
+Think of the universe as a cloud of dust: particles without pressure that move under gravity alone. In general each particle feels what the others do, in two ways. Pressure waves carry information, but dust has no pressure. Gravitational waves carry information too. They are described by the \emph{Weyl tensor}, the part of the curvature that is not fixed by the local matter. An observer moving with the dust splits it, as for electromagnetism, into an electric part $E_{ab}$ (tides) and a magnetic part $H_{ab}$. A wave needs both. If $H_{ab}=0$ everywhere, no wave can travel.
+
+In such a universe every particle evolves on its own. Its expansion, density and tides at a later time are determined by their values now, at the same particle, with ordinary differential equations. It is called \emph{silent} \cite{MPS,BMP}. In the 1990s this looked like an excellent simplified model for the formation of cosmic structures. One could choose the initial data freely at each point and just let each point run.
+
+The catch is that the initial data are not free. Einstein's equations also contain constraints that link neighbouring points. In a silent universe these constraints must stay true at all times, while each point evolves blindly. This is very restrictive. Known inhomogeneous examples, the solutions of Szekeres \cite{Szekeres}, have two equal tidal eigenvalues. For three different eigenvalues the only known examples are the simplest anisotropic universes, those of Bianchi type I,
+\begin{equation}\label{eq:bianchi}\dd s^2=-\dd t^2+A_1(t)^2\dd x^2+A_2(t)^2\dd y^2+A_3(t)^2\dd z^2,\end{equation}
+which are the same at every point. The conjecture says that there are no others. This paper proves it when the cosmological constant is zero.
+
+\section{What is known, and what this paper adds}\label{sec:known}
+
+\paragraph{The conjecture} is stated by van Elst, Uggla, Lesame, Ellis and Maartens \cite{EULEM} and by Sopuerta \cite{Sopuerta}. They found that the constraints generate an endless chain of conditions, and they checked that generic data do not satisfy it.
+
+\paragraph{Partial results.} Mars \cite{Mars} proved the vacuum case $\mu=0$. Wylleman and Van den Bergh \cite{WB} settled the case with three commuting symmetries, and named the size of the polynomials as the obstacle to the general case.
+
+\paragraph{With $\Lambda\neq0$ the analogous statement is false.} Van den Bergh and Wylleman \cite{BW} found inhomogeneous silent universes of type I with $\Lambda>0$. So the hypothesis $\Lambda=0$ is essential. The companion paper \cite{Lambda} proves that they are the only ones.
+
+\paragraph{What is added.} A proof for $\Lambda=0$, $\mu\ne0$, without symmetry assumptions. The ideas that make it possible are: (i) the three spatial directions decouple, so one direction with \emph{four} unknowns is enough; (ii) coordinates adapted to type I in which the polynomials become small; (iii) a multiplicity count that handles the one place where the direct computation cannot decide. We did not find a published proof, on the web or on Zenodo. The search was not exhaustive and we do not claim priority.
+
+\section{Background and statement}\label{sec:statement}
+
+Units are $8\pi G=c=1$. The field equations are $G_{ab}=\mu u_au_b$: dust with density $\mu$ and velocity $u$, $\Lambda=0$. We assume that $u$ has no vorticity.
+
+\paragraph{Slices.} Without pressure the particles follow geodesics; without vorticity there are surfaces orthogonal to all of them. So there are coordinates in which $\dd s^2=-\dd t^2+h_{ij}(t,x)\dd x^i\dd x^j$ and each particle has constant $x^i$. A prime denotes $\partial_t$.
+
+\paragraph{The two tensors.} $K_{ab}=\frac12h_{ab}'$ is the rate of expansion. Its trace is $\theta$, its trace-free part $\sigma$ (the shear). $E_{ab}$ is the electric part of the Weyl tensor, symmetric and trace-free. We use the combination
+\begin{equation}S_{ab}=E_{ab}+\frac\mu6h_{ab},\qquad \tr S=\frac\mu2 .\end{equation}
+
+\begin{definition}The space-time is \emph{silent} if $H_{ab}=0$ everywhere. It is of \emph{Petrov type I} at a point if there the three eigenvalues of $E_{ab}$ are distinct (given $H_{ab}=0$).\end{definition}
+
+\begin{theorem}\label{thm:main}
+Consider a smooth silent irrotational dust space-time with $\Lambda=0$ and $\mu\neq0$. If it is of Petrov type I at a point $p$, then in a neighbourhood of $p$ it is a Bianchi I universe, that is, the metric has the form \eqref{eq:bianchi}.
+\end{theorem}
+
+\emph{Why these hypotheses.} $\mu\ne0$ separates this case from the vacuum case, which is due to Mars. The sign of $\mu$ does not matter. $\Lambda=0$ is necessary (Section \ref{sec:known}); technically it gives a scaling symmetry that we use often. Type I is necessary because of the Szekeres solutions. We need only smoothness, not analyticity.
+
+\section{Idea of the proof}
+
+\begin{enumerate}
+\item \emph{Algebra out of geometry.} $H=0$ forces $K$ and $S$ to be diagonal in the same frame. So the local state of a particle is six numbers: the eigenvalues $k_1,k_2,k_3$ and $s_1,s_2,s_3$. They evolve by a fixed system of ODEs.
+\item \emph{How the state changes in space.} In each direction, the spatial derivative of the state is encoded in a vector $V$ with four components. $V$ evolves \emph{linearly}. If $V=0$ in all three directions, the universe is Bianchi I.
+\item \emph{The tower.} Consistency gives one linear equation $r_0\cdot V=0$. Differentiating in time gives $r_1\cdot V=0$, $r_2\cdot V=0$, and so on. Four independent equations for four unknowns give $V=0$. If $V\neq0$, then every $4\times4$ determinant made with the $r_n$ must vanish, all along the history of the particle. These determinants are polynomials in the six numbers.
+\item \emph{The common zeros.} We show that the determinants have no common zeros compatible with type I, $\mu\ne0$ and the dynamics. If the zeros form a set of dimension at least $2$ (up to scale), it must meet a well-chosen slice; we compute all the points of the slice, and none is acceptable. If the dimension is at most $1$, the spatial derivatives have almost no freedom, and an explicit identity gives a contradiction.
+\end{enumerate}
+
+\section{Step 1. From geometry to six numbers}
+
+\begin{lemma}\label{lem:frame}
+In a type I region there is an orthonormal frame $e_1,e_2,e_3$ of the slices, smooth and parallel along the particles, in which $K$ and $S$ are both diagonal. $K$ and $S$ are Codazzi tensors: $D_cK_{ab}$ and $D_cS_{ab}$ are symmetric in all indices.
+\end{lemma}
+\Goal To replace tensors by eigenvalues.
+
+\Comp (a) The momentum constraint and $H_{ab}=0$ say that the antisymmetric and the symmetric part of $\curl K$ vanish. So $K$ is a Codazzi tensor.
+
+(b) Apply the commutator of derivatives to a Codazzi tensor: $0=\varepsilon^{cda}D_dD_cK_{ab}$ gives $[K,\mathrm{Ric}_3]=0$, where $\mathrm{Ric}_3$ is the Ricci tensor of the slice. By the Gauss equation $\mathrm{Ric}_3=E+K^2-\theta K+(\ldots)h$. Hence $[K,E]=0$.
+
+(c) $E$ has distinct eigenvalues, so its eigenframe is unique and smooth, and $K$ is diagonal there. $E'$ is a polynomial in $E$ and $\sigma$, so it is diagonal too; the frame therefore does not rotate with respect to a parallel one.
+
+(d) The evolution of $H$ gives $\curl E=0$ and the Bianchi identity gives $D^bE_{ab}=\frac13D_a\mu$. For $S$ the antisymmetric part of the curl is $D^bS_{ab}-D_a\tr S=(\frac13+\frac16-\frac12)D_a\mu=0$. So $S$ is a Codazzi tensor as well.
+
+\Why All these are the standard equations of the $1+3$ formalism. \Hand
+
+\Disc The shift $\mu/6$ in $S$ is exactly what makes $S$ behave like $K$. This symmetry between the two tensors is what makes the reduction clean.
+
+\begin{lemma}\label{lem:evol}
+The eigenvalues satisfy, with $\Sigma=s_1+s_2+s_3=\mu/2$ and $(a,b,c)$ any permutation of $(1,2,3)$,
+\begin{equation}\label{eq:evol}
+k_a'=-k_a^2-s_a,\qquad s_a'=-k_a\Sigma-(k_b+k_c)s_a+k_bs_c+k_cs_b .
+\end{equation}
+\end{lemma}
+\Comp The first is the geodesic deviation, with $R_{0a0a}=E_{aa}+\mu/6=s_a$. The second follows from $E'=-\theta E+3(\sigma E-\frac13\tr(\sigma E)h)-\frac12\mu\sigma$ and $\mu'=-\theta\mu$. These two are the evolution equations with $H=0$: \emph{no spatial derivative appears}. This is the meaning of ``silent''.
+
+\begin{lemma}\label{lem:gamma}
+Let $\Gamma_{cab}=\langle D_{e_c}e_a,e_b\rangle$. The coefficients with three different indices vanish.
+\end{lemma}
+\Comp For distinct indices the Codazzi equations of $K$ and $S$ read
+\[(k_2-k_3)\Gamma_{123}=(k_3-k_1)\Gamma_{231}=(k_1-k_2)\Gamma_{312},\qquad\text{and the same with }s .\]
+Suppose that one of them, hence all, is non-zero. Then $(k_a-k_b)/(s_a-s_b)$ is the same for every pair, that is $k_a=\alpha s_a+\beta$ for all $a$, with $\alpha,\beta$ functions of time along the particle. But the determinant of the three rows $(k_a,s_a,1)$, which would be identically zero, has on such states the time derivative
+\begin{equation}-4\alpha^2(s_1-s_2)(s_1-s_3)(s_2-s_3).\end{equation}
+So $\alpha=0$ and $k_1=k_2=k_3$ for an interval of time, and then \eqref{eq:evol} gives $s_1=s_2=s_3$: contradiction with type I. \Hand
+
+\Disc The slices then have a diagonal metric. The remaining connection coefficients are
+$c_{ab}=-\langle D_{e_b}e_b,e_a\rangle$; if $h=\sum A_b^2\dd x_b^2$, then $c_{ab}=e_a(\ln A_b)$.
+
+\section{Step 2. Four unknowns in each direction}
+
+\Goal To describe all spatial derivatives, one direction at a time.
+
+\Comp The Codazzi equations with two equal indices give, for $b\ne a$,
+\begin{equation}\label{eq:cod}
+e_a(k_b)=(k_a-k_b)\,c_{ab},\qquad e_a(s_b)=(s_a-s_b)\,c_{ab}.
+\end{equation}
+Take the direction $a=1$. All first derivatives of the state along $e_1$ are determined by the four numbers
+\begin{equation}V=(X,Y,c_2,c_3),\qquad X=e_1(k_1),\quad Y=e_1(s_1),\quad c_b=c_{1b}.\end{equation}
+Because the frame is parallel, $[\partial_t,e_1]=-k_1e_1$. Applying $e_1$ to \eqref{eq:evol} we get the evolution of $V$:
+\begin{equation}\label{eq:Vevol}
+\begin{aligned}
+X'&=-3k_1X-Y,\qquad c_2'=-k_2c_2,\qquad c_3'=-k_3c_3,\\
+Y'&=-\Sigma X-(2k_1+k_2+k_3)Y-\psi\,(c_2+c_3),
+\end{aligned}
+\end{equation}
+\begin{equation}\psi=(k_1-k_3)(s_1-s_2)+(k_1-k_2)(s_1-s_3).\end{equation}
+In short $V'=\mathcal A(k,s)V$: \textbf{linear}, and involving only direction 1.
+
+\Why If $V=0$ for all three directions, then $k_a,s_a$ depend on $t$ only and all connection coefficients of the slices vanish. The slices are flat and $[e_a,e_b]=0$, so there are coordinates with $e_a=A_a(t)^{-1}\partial_{x_a}$: this is \eqref{eq:bianchi}. So:
+
+\medskip
+\noindent\fbox{\parbox{.97\textwidth}{To prove Theorem \ref{thm:main} it is enough to show that in a type I region with $\mu\neq0$ one has $V=0$. By symmetry one direction suffices.}}
+\medskip
+
+Since $V$ satisfies a linear ODE, if $V\neq0$ at one point then $V\ne0$ along the whole line of that particle.
+
+\section{Step 3. The tower of conditions}
+
+\Goal To turn ``$V\neq0$'' into polynomial equations for the state alone.
+
+\Comp The two equations for $s_b$ in \eqref{eq:cod} must remain true in time. Differentiating them and using \eqref{eq:evol} and \eqref{eq:Vevol}, all terms cancel except one condition, the same for $b=2$ and $b=3$:
+\begin{equation}\label{eq:r0}
+r_0\cdot V=0,\qquad r_0=(\,s_2-s_3,\ k_2-k_3,\ \psi,\ -\psi\,).
+\end{equation}
+The equations for $k_b$ give nothing new. Now differentiate \eqref{eq:r0} again and again. Since $V'=\mathcal AV$,
+\begin{equation}\label{eq:tower}
+r_{n+1}=r_n'+r_n\mathcal A,\qquad r_n\cdot V=0\quad(n=0,1,2,\ldots),
+\end{equation}
+where $r_n'$ is computed with \eqref{eq:evol}. Each $r_n$ is a row of four polynomials in $(k,s)$.
+
+\begin{proposition}\label{prop:tower}
+If $V\ne0$, all the determinants $\det(r_i,r_j,r_k,r_l)$ vanish on the states $(k,s)(t)$ of that particle, for all $t$.
+\end{proposition}
+\Why Four rows annihilate the same non-zero vector, so they are linearly dependent. That \eqref{eq:r0} follows from the evolution equations is proved in Lean \Lean. The tower was computed twice, by independent programs, up to $n=6$ \Exact.
+
+\Disc These conditions are only necessary. We never use the Gauss equation or the commutators between different $e_a$. If we find that no state satisfies them, this is enough.
+
+\paragraph{Scaling.} With $\Lambda=0$ the equations are invariant under $(k,s)\to(\lambda k,\lambda^2s)$, $t\to t/\lambda$. So all polynomials are homogeneous if we give weight $1$ to $k$ and $2$ to $s$. States up to scale form a \emph{weighted projective space} of dimension $5$.
+
+\paragraph{Coordinates.} We use
+\begin{equation}\label{eq:old}
+\begin{aligned}
+k_1&=H+2b,&k_2&=H-b+q,&k_3&=H-b-q,\\
+s_1&=m+2c,&s_2&=m-c+v,&s_3&=m-c-v,
+\end{aligned}
+\end{equation}
+so $\theta=3H$, $\mu=6m$, $b,q$ describe the shear and $c,v$ the tides: the eigenvalues of $E$ are $2c,\,-c\pm v$. Type I means
+\begin{equation}v\,(9c^2-v^2)\neq0 .\end{equation}
+The flow \eqref{eq:evol} becomes
+\begin{equation}\label{eq:flow}
+\begin{aligned}
+H'&=-H^2-2b^2-\tfrac23q^2-m,& c'&=-3Hc+3bc-3bm-qv,\\
+b'&=-2Hb-b^2+\tfrac13q^2-c,& v'&=-3Hv-3bv-3qc-3qm,\\
+q'&=-2Hq+2bq-v,& m'&=-3Hm .
+\end{aligned}
+\end{equation}
+We write $D$ for the derivative along this flow. Let $\mathcal J$ be the ideal generated by all the determinants of the tower. Note that if $q=0$ for a while, then $v=0$: so $q\not\equiv0$ in type I.
+
+\paragraph{Two special sets.}
+\begin{itemize}
+\item $\mathcal S=\{c=v=m=0\}$: no tides and no matter. All determinants vanish there, to third order. This is flat space in disguise. It has dimension $2$ up to scale. It is not excluded by the equations, only by $\mu\neq0$, and it is \textbf{the main difficulty}.
+\item $\mathcal T=\{q=v=0\}$ and its two images $\mathcal T'=\{q=3b,\,v=3c\}$, $\mathcal T''=\{q=-3b,\,v=-3c\}$ under permutation of the axes: two eigenvalues of $K$ and of $E$ coincide. Here live the Szekeres solutions, which are truly inhomogeneous. The determinants vanish there too, and they must.
+\end{itemize}
+
+\section{Step 4. From a solution to an algebraic set}\label{sec:Z}
+
+Suppose that a solution with $V\neq0$ exists. We look for a contradiction.
+
+\Goal To attach to the solution an irreducible algebraic set.
+
+\Comp Restrict to a small open set of space-time where type I, $\mu\ne0$ and $V\ne0$ hold. Let $\widehat Z$ be its \emph{Zariski closure}: the smallest set defined by polynomial equations that contains all the states $(k,s)$ occurring there. We may assume that $\widehat Z$ is irreducible (not a union of two smaller algebraic sets). Indeed, if $\widehat Z=Y_1\cup Y_2$, the preimages of $Y_1$ and $Y_2$ are two closed sets that cover our open set, so one of them has interior, and we restrict to it. Choosing the open set for which the pair (dimension, number of components) is smallest, the closure is irreducible.
+
+By Proposition \ref{prop:tower} every element of $\mathcal J$ vanishes on $\widehat Z$. Type I and $\mu\neq0$ hold at a generic point of $\widehat Z$. Let $Z$ be the corresponding set up to scale (the closure of its image in weighted projective space). It lies in the zero set of $\mathcal J$, and generically $v(9c^2-v^2)\ne0$, $m\neq0$.
+
+\Why This argument needs only continuity of the state, so smooth solutions are fine.
+
+Two cases: $\dim Z\leq1$ (Section \ref{sec:B}) and $\dim Z\ge2$ (Section \ref{sec:A}).
+
+\section{Step 5. The case $\dim Z\le1$}\label{sec:B}
+
+\Goal If the possible states form a small set, the state has few ways to change in space. Too few.
+
+\Comp $\widehat Z$ is invariant under the flow \eqref{eq:flow}. At a generic point its tangent space is spanned by at most two vectors: the flow $(k',s')$ and the scaling direction $(k,2s)$. In fact:
+\begin{itemize}
+\item If $\widehat Z$ has dimension $2$, it is the cone over $Z$, and flow and scaling are both tangent. They are independent. Otherwise a generic state would be a fixed point of the flow up to scale. These fixed points can be listed exactly: those of type I are the Kasner states ($\sum k_a=1$, $\sum k_a^2=1$) and some complex ones with $\theta=0$, and all have $\mu=0$ \Exact.
+\item If $\widehat Z$ is a curve, its tangent is the flow, or it is a line of fixed points, excluded for the same reason.
+\end{itemize}
+The derivative $e_1(k,s)$ is tangent to $\widehat Z$. So there are functions $\tau,\sigma$ with
+\begin{equation}\label{eq:tausigma}
+e_1(k,s)=\tau\,(k',s')+\sigma\,(k,2s).
+\end{equation}
+They are not both zero, since otherwise $e_1(k,s)=0$ and by \eqref{eq:cod} $V=0$.
+
+Now impose what we know. From \eqref{eq:cod}, for $b=2,3$,
+\begin{equation}(k_1-k_b)\,e_1(s_b)=(s_1-s_b)\,e_1(k_b),\end{equation}
+and \eqref{eq:r0}, in which $c_b=e_1(s_b)/(s_1-s_b)$. Substituting \eqref{eq:tausigma} we have three linear homogeneous equations for $(\tau,\sigma)$. A non-zero solution exists only if the $3\times2$ matrix has rank at most $1$: its three $2\times2$ minors vanish. They vanish on an open set of states, so their derivatives $D,D^2,\ldots$ vanish too. We remove from the minors the factors $3c\pm v$, $v$, $q$, $m$, which are not zero on an open set. Call $G_1,\dots,G_N$ the resulting polynomials and their derivatives. Then
+\begin{equation}\label{eq:certB}
+\boxed{\ m\,v^2\,(9c^2-v^2)^3=\sum_ic_i\,G_i\ }
+\end{equation}
+with explicit polynomials $c_i$ with rational coefficients (up to $813$ binary digits). The identity was found by linear algebra in weight $18$ and then checked exactly over $\mathbb Q$ \Exact. The right-hand side vanishes on our states. The left-hand side does not, because of $\mu\ne0$ and type I. Contradiction.\qed
+
+\Disc An identity like \eqref{eq:certB} is the best kind of computer proof. The search is complicated, but once the $c_i$ are given anybody can multiply and compare. The file \texttt{certB.pkl} contains them.
+
+\section{Step 6. The case $\dim Z\ge2$}\label{sec:A}
+
+\subsection{The slice}
+
+\Goal To find a contradiction by looking at $Z$ on a well-chosen slice.
+
+\Comp Consider the two equations
+\begin{equation}\label{eq:slice}
+\ell_1=H-3b=0,\qquad \ell_2=q^2-2b^2+m=0 .
+\end{equation}
+Both are homogeneous. In projective space a set of dimension at least $2$ always meets the zero set of two homogeneous equations, just as two lines in the projective plane always meet. So there is a point $x\ne0$ in $Z$ that satisfies \eqref{eq:slice}. We go through all possibilities for $x$ and show that none is possible.
+
+\Disc Why this slice? $\mathcal S$ has dimension $2$, so it meets every slice, and we cannot avoid it. The slice \eqref{eq:slice} meets $\mathcal S$ where $2b^2=q^2$ at a point where the rest can be computed exactly. The second equation is tilted with respect to $\mathcal S$ (it contains $m$), and this makes the multiplicity count below exact.
+
+\subsection{The list of cases}
+
+Because of the scaling we may set one coordinate to $1$. We use $12$ elements of $\mathcal J$: the first determinant $f_0=\det(r_0,r_1,r_2,r_3)$, its derivatives $Df_0,\dots,D^4f_0$, and seven other determinants. They vanish at $x$.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}llX@{}}\toprule
+Case & Condition & Outcome\\\midrule
+$b=1$, so $H=3$, $m=2-q^2$ & $q=0$, $v\neq0$ & no common zero\\
+ & $q=\pm3$, $v\neq\pm3c$ & no common zero\\
+ & $q=0=v$ (point of $\mathcal T$) & blow-up, 2 charts: no common zero\\
+ & $q=\pm3$, $v=\pm3c$ (points of $\mathcal T',\mathcal T''$) & blow-up, 4 charts: no common zero\\
+ & $q\notin\{0,\pm3\}$ & \textbf{generic chart}, Section \ref{sec:generic}\\\midrule
+$b=0$, so $H=0$, $m=-q^2$ & $q=1$ & no common zero\\
+ & $q=0$, $c=1$ & $v^3(v^2-9)^3=0$: points of $\mathcal T,\mathcal T',\mathcal T''$; blow-up, 6 charts: no common zero\\
+ & $q=0$, $c=0$, $v=1$ & $D^3f_0=59136\neq0$\\\bottomrule
+\end{tabularx}
+\end{center}
+
+``No common zero'' means that the computer algebra system Singular, working over $\mathbb Q$, finds that the $12$ polynomials with the conditions of the case generate the ideal $(1)$ \Exact. By Hilbert's Nullstellensatz there is then no common zero, not even complex.
+
+\paragraph{The blow-up, in words.} At points of $\mathcal T$ all the polynomials vanish, so the test above says nothing. But $Z$ is not contained in $\mathcal T$ (there two eigenvalues of $E$ coincide). So $x$ is a limit of points of $Z$ outside $\mathcal T$, and we can ask \emph{from which direction} they arrive. Put $q=\epsilon$, $v=\epsilon z$, where $z$ is the direction. Every polynomial becomes $\epsilon^k\tilde g(\epsilon,z,\ldots)$. Outside $\mathcal T$ we may divide by $\epsilon^k$, and $\tilde g=0$ remains true in the limit $\epsilon\to0$. So at $x$ there must be a direction $z$ with $\tilde g(0,z,\dots)=0$ for all $12$ polynomials. The computation says that there is none. A second chart, $q=\epsilon z$, $v=\epsilon$, covers the direction $q/v=0$. The same is done for $\mathcal T'$ and $\mathcal T''$.
+
+\emph{A detail that matters.} The division by $\epsilon^k$ is done in the full space, \emph{before} imposing the slice. Doing it on the slice would be wrong, since a whole piece of the slice could lie inside $\mathcal T$. (In the chart $c=1$, where $c$ has weight 2, the argument is applied to a component of the slice $c=1$ of the cone; it is not contained in $\mathcal T$ because $\mathcal T$ is invariant under scaling.)
+
+\subsection{Coordinates for the generic chart}
+
+\Goal To make the polynomials small enough.
+
+\Comp If the shear $\sigma$ has three distinct eigenvalues, that is $q\neq0$ and $q\ne\pm3b$, then $h,\sigma,\sigma^2$ are a basis of the diagonal tensors. So $E$ can be written as
+\begin{equation}E=B\,\sigma+G\,\big(\sigma^2-\tfrac13\tr(\sigma^2)h\big),\qquad\text{i.e.}\quad c=Bb+G\big(b^2-\tfrac r3\big),\quad v=q(B-2bG),\end{equation}
+with $r=q^2$. In the variables $(H,b,r,B,G,m)$ the flow is still polynomial:
+\begin{equation}
+\begin{aligned}
+B'&=2b^2G^2+5b^2G+\tfrac23rG^2+\tfrac53rG-HB+B^2-3m,\\
+G'&=HG+3BG+4B .
+\end{aligned}
+\end{equation}
+The two formulas are proved in Lean \Lean. The first determinant loses a factor, its weight goes from $15$ to $6$, and it has $204$ terms. We divide each polynomial by the powers of $q$ and $q\pm3b$ that it contains, which are not zero here. Call $\mathcal J_A$ the ideal of the $12$ new polynomials.
+
+\Disc $B$ and $G$ measure how the tides are aligned with the shear. $\mathcal S$ becomes $B=G=m=0$.
+
+\subsection{The generic chart}\label{sec:generic}
+
+With $b=1$, the slice \eqref{eq:slice} gives $H=3$, $r=2-m$. The unknowns left are $(B,G,m)$. Let $I\subset\mathbb Q[B,G,m]$ be the ideal obtained from $\mathcal J_A$.
+
+\begin{lemma}\label{lem:25}
+$\mathbb Q[B,G,m]/I$ has dimension $25$ as a vector space, and $B^6,G^6,m^6\in I$. So the origin is the only zero.
+\end{lemma}
+\noindent This is an exact computation \Exact. It was done in two ways: directly over $\mathbb Q$ (a Gr\"obner basis, half an hour), and by reconstruction from $500$ prime numbers followed by an exact verification of the result.
+
+The origin is the point $P_0=(H,r,B,G,m)=(3,2,0,0,0)$ of $\mathcal S$. \emph{So $x=P_0$, and $m=0$ at $x$.} This is not yet a contradiction: $Z$ has $m\neq0$ generically, but it could pass through a point with $m=0$. We must exclude that a second surface, besides $\mathcal S$, goes through $P_0$. Here multiplicity helps.
+
+\paragraph{An example of the idea.} In the plane, let a curve $C$ contain the double line $y^2=0$, and cut it with the line $x=0$ through the origin. If the intersection has multiplicity exactly $2$ at the origin, the double line has used it all: no other branch of $C$ passes there. Each further branch would add at least $1$.
+
+\begin{proposition}\label{prop:mult}
+$\mathcal S$ is the only component of dimension $2$ of the zero set of $\mathcal J_A$ (in the chart $b=1$) through $P_0$.
+\end{proposition}
+\begin{proof}
+Let $\mathcal X$ be the scheme defined by $\mathcal J_A$ in the coordinates $(H,r,B,G,m)$, let $\mathcal O$ be its local ring at $P_0$, and let $\mathfrak q=(H-3,\,r-2+m)$ be the ideal of the slice. By Lemma \ref{lem:25} $\mathcal O/\mathfrak q$ has length $25$. All $12$ generators lie in $(B,G,m)^3$, so $\mathcal S\subset\mathcal X$, $\dim\mathcal O=2$ and $\mathfrak q$ is generated by a system of parameters. Two standard theorems of commutative algebra (the inequality between length and multiplicity, and the associativity formula; see \cite{Matsumura}, \S14) give
+\begin{equation}\label{eq:mult}
+25=\ell(\mathcal O/\mathfrak q)\ \ge\ e(\mathfrak q,\mathcal O)=\sum_{\mathcal C}\ell(\mathcal O_{\mathcal C})\,e(\mathfrak q,\mathcal O/\mathfrak p_{\mathcal C}),
+\end{equation}
+where the sum is over the two-dimensional components $\mathcal C$ through $P_0$, and every term is at least $1$. For $\mathcal C=\mathcal S$ the second factor is $1$, because $H-3$ and $r-2$ generate the maximal ideal of $P_0$ in $\mathcal S$. The first factor, $e_{\mathcal S}$, is the multiplicity of $\mathcal X$ along $\mathcal S$ at a \emph{generic} point. By Lemma \ref{lem:eS} it is at least $25$. So there is no room for other components.
+\end{proof}
+
+\begin{lemma}\label{lem:eS}
+$e_{\mathcal S}\geq25$.
+\end{lemma}
+\begin{proof}
+Let $\mathbb K=\mathbb Q(H,r)$. Then $e_{\mathcal S}$ is the length of $\mathbb K[B,G,m]_{(B,G,m)}/\mathcal J_A$. It is at least the dimension of the quotient by $\mathcal J_A+(B,G,m)^6$. There are $56$ monomials of degree at most $5$ in three variables. The relations are the products (monomial of degree $\le2$)$\times$(generator), truncated at degree $5$; higher multiples do not contribute, because every generator starts at degree $3$. They form a matrix $\mathcal M$ with $120$ rows and $46$ columns with entries in $\mathbb Q[H,r]$, and
+\[e_{\mathcal S}\ge56-\operatorname{rank}_{\mathbb K}\mathcal M .\]
+We claim that the rank is at most $31$. Every $32\times32$ minor is a polynomial of degree at most $164$ in $H$ and at most $158$ in $r$. We computed the exact rank of $\mathcal M$ at the $165\cdot159=26\,235$ integer points $0\le H\le164$, $0\le r\le158$; it is never larger than $31$ \Exact. So all these minors vanish on the grid. A polynomial of degree at most $164$ and $158$ in the two variables that vanishes on a $165\times159$ grid is zero. Hence all the $32\times32$ minors are identically zero.
+\end{proof}
+
+\paragraph{Conclusion of Step 6.} If $x$ is in the generic chart, the image of $Z$ in the new coordinates is irreducible, has dimension at least $2$, passes through $P_0$ and is contained in $\mathcal X$. By Proposition \ref{prop:mult} it is $\mathcal S$. Then $m=0$ on $Z$, against $\mu\ne0$. All other cases were excluded by the table. So $Z$ does not meet the slice, which is impossible for $\dim Z\geq2$. Together with Section \ref{sec:B}, no solution with $V\ne0$ exists. This proves $V=0$ in the type I region around $p$, hence Theorem \ref{thm:main}. \qed
+
+\Disc The numbers $25$ and $25$ come from computations of different nature: the first is on the slice, at one point; the second is at a generic point of $\mathcal S$. If a hidden family of solutions had been attached to $\mathcal S$ at $P_0$, the first number would have been larger.
+
+\section{How to trust a proof like this}
+
+\paragraph{What the reader has to believe.} (i) The reduction, Steps 1--4, which is ordinary mathematics and can be checked by hand. (ii) That the polynomials are the right ones; they were generated twice from the evolution equations by independent programs, and compared. (iii) That Singular computes Gr\"obner bases over $\mathbb Q$ correctly and that FLINT computes ranks of integer matrices correctly.
+
+\paragraph{What can be checked cheaply.} \eqref{eq:certB} needs only multiplication and addition of polynomials: three seconds. The $18$ cases of the table take less than a minute. The rank grid takes a few minutes. Lemma \ref{lem:25} takes about half an hour directly. The alternative way splits it in small steps: the generators reduce to zero modulo the proposed basis; the $608$ critical pairs of Buchberger's criterion reduce to zero; modulo a prime the leading monomials coincide, with an explicit matrix showing that the basis modulo $p$ belongs to the ideal.
+
+\paragraph{Errors found on the way.} An earlier version of the argument was wrong: a program differentiated along the flow combinations that contained the slice, which is not invariant. A rewritten program exposed it. A second program silently misread integers larger than $2^{31}$. The rereading found a missing case, the point $q=b=c=0$, $v=1$ in the table. We mention this because it shows where such proofs break: not in the algebra done by well-tested systems, but in the interface between mathematics and program.
+
+\section{A second proof, in Lean}\label{sec:lean}
+
+After the proof above was finished, a different proof of Steps 5 and 6 was found and formalised, together with the case $\Lambda\neq0$. It is described in the companion paper \cite{Lambda}, and the Lean project is in the folder \texttt{silent-universes-lambda/theorem} of the repository that contains this paper.
+
+\begin{theorem}[in Lean]\label{thm:lean}
+Let $U\subset\mathbb R^4$ be open, $A_1,A_2,A_3>0$ smooth on $U$, and let the metric $-\dd t^2+\sum A_a^2\dd x_a^2$ satisfy the equations of silent dust with density $\mu$ (any function, zero included) and $\Lambda=0$. At every point where $A_1''/A_1$, $A_2''/A_2$, $A_3''/A_3$ are distinct, $\partial_aA_b=0$ for $a\ne b$, and $k_b$ and $A_b''/A_b$ have no spatial derivative.
+\end{theorem}
+
+\noindent The name is \texttt{SilentDust.nonpositive}; it holds for all $\Lambda\le0$. Lean uses only its three standard axioms.
+
+\paragraph{What it replaces.} The slice, the blow-ups and the multiplicity count of Step 6 disappear. In the coordinates $(H,b,r,B,G,m)$ one asks whether $G$ is constant. If it is, a few derivatives show that everything depends on one parameter. If it is not, the same follows from a computation modulo one prime, made rigorous with a valuation ring. So one is always in the case $\dim Z\le1$ of Step 5, and there the identity \eqref{eq:certB} concludes: it is checked by Lean as it stands. For $\mu=0$ a similar, smaller identity leaves only the states of Kasner's metric, for which a few lines of algebra give $V=0$; this too is in Lean.
+
+\paragraph{What it does not contain.} (i) Steps 1 and 2 up to the diagonal metric: Lemmas \ref{lem:frame} and \ref{lem:gamma}. For $\Lambda=0$ the diagonal form is also Lemma 2 of Mars \cite{Mars}. (ii) That the expressions called curvature in the Lean file are the curvature of the metric; this was checked by an exact symbolic computation. (iii) The last elementary step from ``no gradient'' to \eqref{eq:bianchi}.
+
+\Disc The two proofs share the reduction and the identity \eqref{eq:certB}, but not the difficult part. Their agreement is a strong check of both.
+
+\section{Discussion: what we expect to be new, and what it implies}\label{sec:new}
+
+\paragraph{What we expect to be new.} As far as our search goes (web and Zenodo, not exhaustive, no claim of priority). A recent paper on the Weyl tensor of Bianchi I universes \cite{Tedesco} starts from a homogeneous metric and does not touch these questions.
+\begin{enumerate}\itemsep2pt
+\item \emph{The general case of the conjecture}: $\Lambda=0$, $\mu\neq0$, no symmetry assumed. In 2006 Wylleman and Van den Bergh still described it as unproven, and we found no later proof. Not new are the conjecture \cite{EULEM,Sopuerta}, the existence of diagonal coordinates and the vacuum case \cite{Mars} and the case with three symmetries \cite{WB}. The chain of conditions of Step 3 is, in other variables, the one that these authors already studied.
+\item \emph{What makes the computation feasible}: one spatial direction at a time with four unknowns, the coordinates $B,G$ adapted to type I, and the multiplicity count of Step 6.
+\item \emph{The explicit identity} \eqref{eq:certB}, which excludes small sets of states and can be checked in seconds.
+\item \emph{A machine-checked proof} of the algebraic part (Section \ref{sec:lean}). We found no other uniqueness theorem for a class of cosmological solutions formalised in a proof assistant.
+\end{enumerate}
+
+\paragraph{What it implies.}
+\begin{itemize}\itemsep2pt
+\item If the tides on a dust particle have three different strengths and no gravitational waves pass, the universe around it is the same everywhere. ``Silence'' is not a mild approximation that can be imposed at will on a realistic distribution of matter.
+\item The original hope, to choose the data freely at each point and let each point evolve alone \cite{MPS,BMP}, fails as an exact statement for three distinct tides. It survives for two equal tides, as in the solutions of Szekeres.
+\item An inhomogeneous model of structure formation that sets $H_{ab}=0$ with three distinct tides does not solve Einstein's equations exactly. It can still be a good approximation; the theorem does not say how good.
+\item In a dust universe without vorticity and with $\mu\neq0$, $H_{ab}$ cannot vanish on an open region where the tides are all distinct, unless that region is homogeneous.
+\end{itemize}
+
+\paragraph{What happens with $\Lambda\neq0$.} The reduction works in the same way, with $k_a'=-k_a^2-s_a+\Lambda/3$. The method finds the inhomogeneous solutions of \cite{BW} as states where the tower has lower rank: $k_1=0$ and $s_1=\Lambda/3$. This is a good test, because a method that could not see the known exception would be suspect. An earlier, unpublished version of this paper left open whether they are the only exception. The companion paper \cite{Lambda} answers: they are. For $\Lambda<0$, and in vacuum with $\Lambda\ne0$, there is no exception. There the central step is a theorem in Lean.
+
+\paragraph{Open questions.}
+\begin{enumerate}
+\item Can Steps 1 and 2, from the definition of a silent space-time to the diagonal metric, be formalised too?
+\item How stable is the result: if $H_{ab}$ is small, how far from homogeneous can the universe be?
+\end{enumerate}
+
+\section{Level of verification}\label{sec:levels}
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}XX@{}}\toprule
+Statement & Level\\\midrule
+Lemmas \ref{lem:frame}, \ref{lem:evol}, \ref{lem:gamma}; reduction of Steps 2--4 & By hand, reread; tested on explicit metrics\\
+\eqref{eq:r0} from the evolution equations; evolution of $B$ and $G$ & Lean\\
+Tower and determinants & Exact computation, two programs\\
+Fixed points; identity \eqref{eq:certB} & Exact computation\\
+Table of cases & Exact computation (Singular over $\mathbb Q$)\\
+Lemma \ref{lem:25} & Exact computation, two ways\\
+Lemma \ref{lem:eS} & Exact computation (FLINT), matrix built twice\\
+Proposition \ref{prop:mult} & By hand, from standard theorems\\
+Theorem \ref{thm:lean} (diagonal metric, any $\mu$) & Lean\\
+\textbf{Theorem \ref{thm:main}} & First proof: computer-assisted, reread. Second proof: \textbf{Lean for the algebra, geometry by hand}\\\bottomrule
+\end{tabularx}
+\end{center}
+
+``Lean'' means accepted by the proof assistant Lean 4. The Gr\"obner bases of the first proof were not formalised; the second proof does not need them. ``Reread'' means checked by an independent reader who rebuilt the polynomials and ran the computations again. This work was carried out with Claude, an AI model made by Anthropic, which was used for the proofs, the programs, the text and the rereading. \textbf{No human expert has checked it yet.}
+
+The folder \texttt{check/} contains the programs, the polynomials and the certificate, and \texttt{check/output/} the recorded results; the programs of the second way of Lemma \ref{lem:25} are not included.
+
+\begin{thebibliography}{99}\small
+\bibitem{MPS} S. Matarrese, O. Pantano, D. Saez, General relativistic dynamics of irrotational dust: cosmological implications, Phys. Rev. Lett. 72, 320 (1994). \url{https://doi.org/10.1103/physrevlett.72.320}. Not read.
+\bibitem{BMP} M. Bruni, S. Matarrese, O. Pantano, Dynamics of silent universes, Astrophys. J. 445, 958 (1995). \url{https://doi.org/10.1086/175755}. Not read.
+\bibitem{Szekeres} P. Szekeres, A class of inhomogeneous cosmological models, Commun. Math. Phys. 41, 55 (1975). \url{https://doi.org/10.1007/bf01608547}. Not read.
+\bibitem{EULEM} H. van Elst, C. Uggla, W. M. Lesame, G. F. R. Ellis, R. Maartens, Integrability of irrotational silent cosmological models, Class. Quantum Grav. 14, 1151 (1997). \url{https://doi.org/10.1088/0264-9381/14/5/018}. Abstract only.
+\bibitem{Sopuerta} C. F. Sopuerta, New study of silent universes, Phys. Rev. D 55, 5936 (1997). \url{https://doi.org/10.1103/physrevd.55.5936}. Not read; quoted from later papers.
+\bibitem{Mars} M. Mars, 3+1 description of silent universes: a uniqueness result for the Petrov type I vacuum case, Class. Quantum Grav. 16, 3245 (1999). \url{https://doi.org/10.1088/0264-9381/16/10/315}. Introduction, main theorem and structure of the proof read.
+\bibitem{WB} L. Wylleman, N. Van den Bergh, Petrov type I silent universes with $G_3$ isometry group: the uniqueness result recovered, Class. Quantum Grav. 23, 329 (2006). \url{https://doi.org/10.1088/0264-9381/23/2/004}. Abstract only.
+\bibitem{BW} N. Van den Bergh, L. Wylleman, Silent universes with a cosmological constant, Class. Quantum Grav. 21, 2291 (2004). \url{https://doi.org/10.1088/0264-9381/21/9/006}. Read in part.
+\bibitem{Lambda} Companion paper, Silent universes of Petrov type I with $\Lambda\neq0$: the Van den Bergh--Wylleman solutions are the only inhomogeneous ones (2026), in the folder \texttt{silent-universes-lambda} of the same repository.
+\bibitem{Tedesco} L. Tedesco, Dynamical Weyl degeneracy in Bianchi I cosmology (2026). \url{https://arxiv.org/abs/2612.33635}. Abstract, introduction and statements read.
+\bibitem{Matsumura} H. Matsumura, Commutative Ring Theory, Cambridge University Press (1986). Standard textbook, quoted from memory.
+\end{thebibliography}
+\end{document}

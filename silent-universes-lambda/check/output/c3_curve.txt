@@ -1,0 +1,40 @@
+ok  (k_b-p_b)'=0 
+ok  s_b' = (s1-s_b) p_b holds automatically
+ok  the equations of s2', s3' give n1=k1' and Lambda, where det != 0
+ok  s23 = -(s2-s3)
+ok  Lambda'=0 : det^i (s2-s3)(p+q) Q = 0, Q has 36 terms, degree 4
+ok  derivatives of Q: 237, 778, 1937 terms
+ok  no factor p or q was removed from the derivatives (they are used at p=0 and q=0)
+ok  resultants in a: product of small factors and one large factor each
+ok  leading coefficient in p (degree 6) is not the zero polynomial in q for any (d,e)
+ok  leading coefficient in p (degree 14) is not the zero polynomial in q for any (d,e)
+ok  special ratios d/e: roots of ['3*d + 2', 'd - 1']
+ok  e=0, d=1 is not special
+    (d,e) treated one by one: [(-1, 1), (-6, 9), (3, 3), (0, 0)]
+ok  p+q=0: dimension -1 (<= -1)
+ok  d=-1, e=1: dimension -1 (<= 0)
+ok  d=-6, e=9: dimension -1 (<= 0)
+ok  d=3, e=3: dimension -1 (<= 0)
+ok  d=0, e=0: dimension -1 (<= -1)
+ok  det=0: dimension -1 (<= -1)
+ok  p=0: dimension 1 (<= 1)
+      i[1]=26q+19d+30e
+      i[2]=42a+23d+12e
+      i[3]=55d2+100de+48e2
+ok  p=0, det=0: dimension 2 (<= 2)
+      i[1]=ad+2qd-d2+ae+qe+de+e2
+      i[2]=q2+qd-d2+2qe+e2
+      i[3]=aq-3qd+2d2-qe-de-e2
+ok  q=0: dimension 1 (<= 1)
+      i[1]=26p+30d+19e
+      i[2]=42a+12d+23e
+      i[3]=48d2+100de+55e2
+ok  q=0, det=0: dimension 2 (<= 2)
+      i[1]=ad+pd+d2+ae+2pe+de-e2
+      i[2]=p2+2pd+d2+pe-e2
+      i[3]=ap-pd-d2-3pe-de+2e2
+ok  p=q=0: dimension 3 (<= 3)
+      i[1]=a+d+e
+      i[2]=n1
+      i[3]=n2
+      i[4]=d^2+d*e+e^2-L

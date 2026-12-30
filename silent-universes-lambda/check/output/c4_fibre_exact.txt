@@ -1,0 +1,9 @@
+ok  C1: every generator has order >= 2 (identically in H,b,G,L): [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+ok  C2: every generator has order >= 2 (identically in H,b,G,L): [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+ok  E3: order >= 1: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+ok  family 1: k_i=0, s_i=L, s_j=L+k_j w, s_l=L-k_l w, w^2=3L
+ok  family 2/3: k_i=0, s_i=L, s_j=L+k_j w, s_l=L-k_l w, w^2=3L
+ok  family 1: all generators vanish on it
+ok  family 2/3: all generators vanish on it
+ok  family 4: all generators vanish on it
+ok  family 1: all first derivatives of the generators vanish on it, so J is in I(F1)^2

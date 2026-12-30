@@ -1,0 +1,4 @@
+1. a single condition r0, the same for b=2 and b=3: ok
+   the Codazzi equation of K is preserved: ok
+('H', 'b', 'r', 'B', 'G', 'm')
+[13, 14, 17, 19, 21, 14, 16, 16, 17, 18, 19, 19]

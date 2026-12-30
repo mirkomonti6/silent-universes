@@ -1,0 +1,11 @@
+ok  first relation linear in L, coefficient 3G^2
+ok  second relation divisible by G+1
+    coefficient of m: (-18, [(3*G + 4, 1), (B, 1)])
+ok  ... then linear in m, coefficient = const*(3G+4)^i*y
+ok  third relation: 66 terms in (y,b,r), not identically zero for any value of G
+ok  G=-1: B=H, and H'=B' gives L
+ok  G=-1: F0, F1 have no common factor in (H,b,r,m): cone dimension <= 2
+ok  G=-4/3: cone dimension 2 <= 2
+ok  B=H=0: H'=0 gives L, B'=0 gives m: cone dimension <= 2
+ok  G=0: forces B=0 and m=0 (excluded)
+ok  H=0: dimension 0 <= 1 at L=1

@@ -1,0 +1,6 @@
+ok  k1'=0 and s1'=0
+    derivative of k2(s3-L)+k3(s2-L): (2, [(w^2 - 3*L, 1), (k3, 1), (k2, 1)])
+ok  it vanishes only if w^2 = 3L = Lambda
+ok  then w'=0 when w^2=3L
+ok  mu = 2 S = 2(w^2 + w(k2-k3)) when w^2=3L
+ok  k2'+k2^2 = -w k2, k3'+k3^2 = w k3  (so A2''=-w A2', A3''=w A3')

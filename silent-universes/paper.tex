@@ -90,11 +90,11 @@ Let $\Gamma_{cab}=\langle D_{e_c}e_a,e_b\rangle$. The coefficients with three di
 \end{lemma}
 \Comp For distinct indices the Codazzi equations of $K$ and $S$ read
 \[(k_2-k_3)\Gamma_{123}=(k_3-k_1)\Gamma_{231}=(k_1-k_2)\Gamma_{312},\qquad\text{and the same with }s .\]
-Suppose that one of them, hence all, is non-zero. Then $(k_a-k_b)/(s_a-s_b)$ is the same for every pair, that is $k_a=\alpha s_a+\beta$ for all $a$, with $\alpha,\beta$ functions of time along the particle. But the determinant of the three rows $(k_a,s_a,1)$, which would be identically zero, has on such states the time derivative
+Suppose that one of them, hence all, is non-zero. Dividing the two chains of equalities, $(k_a-k_b)/(s_a-s_b)$ is the same for every pair (the $s_a$ are distinct), that is $k_a=\alpha s_a+\beta$ for all $a$, with $\alpha,\beta$ functions of time along the particle. But the determinant of the three rows $(k_a,s_a,1)$, which would be identically zero, has on such states the time derivative
 \begin{equation}-4\alpha^2(s_1-s_2)(s_1-s_3)(s_2-s_3).\end{equation}
-So $\alpha=0$ and $k_1=k_2=k_3$ for an interval of time, and then \eqref{eq:evol} gives $s_1=s_2=s_3$: contradiction with type I. \Hand
+So $\alpha=0$ and $k_1=k_2=k_3$ for an interval of time. Then the three $k_a'$ are equal too, and \eqref{eq:evol} gives $s_1=s_2=s_3$: contradiction with type I. \Hand
 
-\Disc The slices then have a diagonal metric. The remaining connection coefficients are
+\Disc The slices then have a diagonal metric. Indeed the dual forms satisfy $e^a\wedge\dd e^a=0$, so by the theorem of Frobenius $e^a=A_a\,\dd x_a$ on one slice. The frame is parallel along the particles, so $e^a$ changes in time only by the factor given by $k_a$: the same coordinates are good at all times, and $A_a'=k_aA_a$. The remaining connection coefficients are
 $c_{ab}=-\langle D_{e_b}e_b,e_a\rangle$; if $h=\sum A_b^2\dd x_b^2$, then $c_{ab}=e_a(\ln A_b)$.
 
 \section{Step 2. Four unknowns in each direction}
@@ -193,7 +193,9 @@ Two cases: $\dim Z\leq1$ (Section \ref{sec:B}) and $\dim Z\ge2$ (Section \ref{se
 
 \Comp $\widehat Z$ is invariant under the flow \eqref{eq:flow}. At a generic point its tangent space is spanned by at most two vectors: the flow $(k',s')$ and the scaling direction $(k,2s)$. In fact:
 \begin{itemize}
-\item If $\widehat Z$ has dimension $2$, it is the cone over $Z$, and flow and scaling are both tangent. They are independent. Otherwise a generic state would be a fixed point of the flow up to scale. These fixed points can be listed exactly: those of type I are the Kasner states ($\sum k_a=1$, $\sum k_a^2=1$) and some complex ones with $\theta=0$, and all have $\mu=0$ \Exact.
+\item If $\widehat Z$ has dimension $2$, it is the cone over $Z$, and flow and scaling are both tangent. They are independent. Otherwise a generic state would be a fixed point of the flow up to scale: $k_a'=gk_a$ and $s_a'=2gs_a$ for some $g$. This is impossible with $\mu\neq0$, as one sees by hand. The first equation and \eqref{eq:evol} give $s_a=-k_a^2-gk_a$. Put this in the second; the difference of the equations for $a=1$ and $a=2$, divided by $k_1-k_2$, is
+\[2g^2+g(3k_1+3k_2+4k_3)+k_1^2+k_2^2+2k_3^2+k_1k_2+2k_1k_3+2k_2k_3=0 .\]
+Subtract the same relation with $2$ and $3$ exchanged and divide by $k_2-k_3$: $g=-(k_1+k_2+k_3)$. With this value the relation becomes $k_1k_2+k_1k_3+k_2k_3=0$, while $\mu/2=s_1+s_2+s_3=2(k_1k_2+k_1k_3+k_2k_3)=0$. (We could divide because $k_a=k_b$ on an open set gives $s_a=s_b$. The states found are those of Kasner's metric.) \Hand, \Exact
 \item If $\widehat Z$ is a curve, its tangent is the flow, or it is a line of fixed points, excluded for the same reason.
 \end{itemize}
 The derivative $e_1(k,s)$ is tangent to $\widehat Z$. So there are functions $\tau,\sigma$ with
@@ -204,7 +206,7 @@ They are not both zero, since otherwise $e_1(k,s)=0$ and by \eqref{eq:cod} $V=0$
 
 Now impose what we know. From \eqref{eq:cod}, for $b=2,3$,
 \begin{equation}(k_1-k_b)\,e_1(s_b)=(s_1-s_b)\,e_1(k_b),\end{equation}
-and \eqref{eq:r0}, in which $c_b=e_1(s_b)/(s_1-s_b)$. Substituting \eqref{eq:tausigma} we have three linear homogeneous equations for $(\tau,\sigma)$. A non-zero solution exists only if the $3\times2$ matrix has rank at most $1$: its three $2\times2$ minors vanish. They vanish on an open set of states, so their derivatives $D,D^2,\ldots$ vanish too. We remove from the minors the factors $3c\pm v$, $v$, $q$, $m$, which are not zero on an open set. Call $G_1,\dots,G_N$ the resulting polynomials and their derivatives. Then
+and \eqref{eq:r0}, in which $c_b=e_1(s_b)/(s_1-s_b)$. Substituting \eqref{eq:tausigma} we have three linear homogeneous equations for $(\tau,\sigma)$. A non-zero solution exists only if the $3\times2$ matrix has rank at most $1$: its three $2\times2$ minors vanish. They vanish on an open set of states, so their derivatives $D,D^2,\ldots$ vanish too. We remove from the minors the factors $3c\pm v$, $v$, $q$, $m$, which are not zero on an open set. Call $G_1,\dots,G_{15}$ the resulting three polynomials and their derivatives up to the fourth. Then
 \begin{equation}\label{eq:certB}
 \boxed{\ m\,v^2\,(9c^2-v^2)^3=\sum_ic_i\,G_i\ }
 \end{equation}
@@ -320,9 +322,9 @@ After the proof above was finished, a different proof of Steps 5 and 6 was found
 Let $U\subset\mathbb R^4$ be open, $A_1,A_2,A_3>0$ smooth on $U$, and let the metric $-\dd t^2+\sum A_a^2\dd x_a^2$ satisfy the equations of silent dust with density $\mu$ (any function, zero included) and $\Lambda=0$. At every point where $A_1''/A_1$, $A_2''/A_2$, $A_3''/A_3$ are distinct, $\partial_aA_b=0$ for $a\ne b$, and $k_b$ and $A_b''/A_b$ have no spatial derivative.
 \end{theorem}
 
-\noindent The name is \texttt{SilentDust.nonpositive}; it holds for all $\Lambda\le0$. Lean uses only its three standard axioms.
+\noindent The name is \texttt{SilentDust.nonpositive}; it holds for all $\Lambda\le0$. Lean uses only its three standard axioms. No knowledge of Lean is needed to follow the argument: the companion paper gives it in ordinary mathematics, with a table that says which Lean statement covers each part and which parts can be checked by hand.
 
-\paragraph{What it replaces.} The slice, the blow-ups and the multiplicity count of Step 6 disappear. In the coordinates $(H,b,r,B,G,m)$ one asks whether $G$ is constant. If it is, a few derivatives show that everything depends on one parameter. If it is not, the same follows from a computation modulo one prime, made rigorous with a valuation ring. So one is always in the case $\dim Z\le1$ of Step 5, and there the identity \eqref{eq:certB} concludes: it is checked by Lean as it stands. For $\mu=0$ a similar, smaller identity leaves only the states of Kasner's metric, for which a few lines of algebra give $V=0$; this too is in Lean.
+\paragraph{What it replaces.} The slice, the blow-ups and the multiplicity count of Step 6 disappear. In the coordinates $(H,b,r,B,G,m)$ one asks whether $G$ is constant. If it is, a few derivatives show that everything depends on one parameter (Step 5 there; Lean: \texttt{caseGconst}). If it is not, the same follows from a computation modulo one prime, made rigorous with a valuation ring (Step 6 there; \texttt{ratio}, \texttt{caseGtrans}). So one is always in the case $\dim Z\le1$ of Step 5, and there the identity \eqref{eq:certB} concludes: it is checked by Lean as it stands (\texttt{curve0}). For $\mu=0$ a similar, smaller identity leaves only the states of Kasner's metric, for which a few lines of algebra give $V=0$; this too is in Lean (\texttt{kasner}, \texttt{fixedPoint}).
 
 \paragraph{What it does not contain.} (i) Steps 1 and 2 up to the diagonal metric: Lemmas \ref{lem:frame} and \ref{lem:gamma}. For $\Lambda=0$ the diagonal form is also Lemma 2 of Mars \cite{Mars}. (ii) That the expressions called curvature in the Lean file are the curvature of the metric; this was checked by an exact symbolic computation. (iii) The last elementary step from ``no gradient'' to \eqref{eq:bianchi}.
 
@@ -362,7 +364,8 @@ Statement & Level\\\midrule
 Lemmas \ref{lem:frame}, \ref{lem:evol}, \ref{lem:gamma}; reduction of Steps 2--4 & By hand, reread; tested on explicit metrics\\
 \eqref{eq:r0} from the evolution equations; evolution of $B$ and $G$ & Lean\\
 Tower and determinants & Exact computation, two programs\\
-Fixed points; identity \eqref{eq:certB} & Exact computation\\
+Fixed points (Step 5) & By hand; also exact computation\\
+Identity \eqref{eq:certB} & Exact computation; also Lean\\
 Table of cases & Exact computation (Singular over $\mathbb Q$)\\
 Lemma \ref{lem:25} & Exact computation, two ways\\
 Lemma \ref{lem:eS} & Exact computation (FLINT), matrix built twice\\

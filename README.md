@@ -5,7 +5,7 @@
 | Λ = 0 | Λ ≠ 0 |
 |:---:|:---:|
 | [<img src="images/lambda-zero.png" width="360" alt="First page of the paper on the case Λ = 0">](silent-universes-lambda-zero.pdf) | [<img src="images/lambda-nonzero.png" width="360" alt="First page of the paper on the case Λ ≠ 0">](silent-universes-lambda-nonzero.pdf) |
-| **[Silent universes with Λ = 0 are spatially homogeneous](silent-universes-lambda-zero.pdf)**, 13 pages | **[With Λ ≠ 0, the Van den Bergh–Wylleman solutions are the only inhomogeneous ones](silent-universes-lambda-nonzero.pdf)**, 9 pages |
+| **[Silent universes with Λ = 0 are spatially homogeneous](silent-universes-lambda-zero.pdf)**, 13 pages | **[With Λ ≠ 0, the Van den Bergh–Wylleman solutions are the only inhomogeneous ones](silent-universes-lambda-nonzero.pdf)**, 12 pages |
 
 ## The question and the results
 
@@ -63,7 +63,7 @@ pip install -r requirements.txt
 | Curvature formulas, and the hypotheses are not empty | `python3 silent-universes-lambda/theorem/check_curvature.py` | seconds |
 | Programs for Λ = 0 | `silent-universes/check/run_all.sh` | 3 minutes |
 | Same, with the Gröbner basis over ℚ | `silent-universes/check/run_all.sh --full` | 30 minutes more |
-| Programs for Λ ≠ 0 (older proof, independent confirmation) | `silent-universes-lambda/check/run_all.sh` | 2 minutes |
+| Programs for Λ ≠ 0 (formulas printed in the paper; older proof as an independent confirmation) | `silent-universes-lambda/check/run_all.sh` | 2 minutes |
 | Seven Lean files without libraries | `lean FILE.lean`, for the files in the two `lean/` folders | 30 seconds in all |
 | **The theorem in Lean** | `lake exe cache get && LEAN_NUM_THREADS=2 lake build`, in `silent-universes-lambda/theorem` | 9 minutes, after Mathlib |
 

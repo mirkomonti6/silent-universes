@@ -44,6 +44,8 @@ Let $\Lambda$ be any real number and let $p\in U$ be a point where $A_1''/A_1,A_
 
 The off-diagonal equations $R_{ab}=0$ are not even needed. Lean uses only its three standard axioms. The names are in Section \ref{sec:levels}. The conventions for the curvature were compared with a direct symbolic computation of the Riemann tensor for generic $A_a$, and the metrics (b), (c) were checked to satisfy the hypotheses, so the statement is not empty.
 
+\paragraph{How to read the proof.} No knowledge of Lean is needed. The labels say on what each passage rests: \Hand, \Exact\ (a computer algebra program), \Lean. Steps 1, 2 and 5 and most of Steps 3 and 4 can be followed with pen and paper. In three places the text gives the argument but the calculation is too long to be done by hand: the determinant $F_0$ and its derivatives in Step 3, two eliminations in Step 4, and the systems of equations of Step 6. There we print what is computed, so that it can be repeated with any computer algebra system, and we name the Lean statement that covers it. The table at the end of Section \ref{sec:levels} lists these statements. The program \texttt{check/c6\_formulas.py} checks the formulas printed in Steps 4, 5 and 6 without using Lean.
+
 \paragraph{Two remarks.} In (c) the names of $y,z$ and the direction of time are chosen to fit. The theorem does not ask $\mu>0$. In (c)
 \[\mu=-\frac{2\lambda^2}{1+e^{\lambda t}(f\cos\lambda x+h\sin\lambda x)},\]
 so the density is positive only where the denominator is negative, and it is negative when $f$ and $h$ are small. In (b) as well it is positive only in part of the domain.
@@ -52,7 +54,14 @@ so the density is positive only where the denominator is negative, and it is neg
 
 \section{Step 1. From geometry to six numbers}
 
-Let $k_a$ be the eigenvalues of the expansion tensor and $s_a$ those of $S_{ab}=E_{ab}+\frac\mu6h_{ab}$, with $\Sigma=s_1+s_2+s_3=\mu/2$. Put $L=\Lambda/3$. Steps 1 and 2 of \cite{Zero} carry over to $\Lambda\ne0$. The constant $\Lambda$ enters only in the equation for $k_a'$ and in the trace part of the Gauss equation. It disappears from every spatial derivative and from every commutator, and the determinant used there to exclude non-diagonal slices has the same time derivative. So we have a common eigenframe $e_a$, parallel along the particles, spatial coordinates with $h=\sum A_b^2\dd x_b^2$, and
+Let $k_a$ be the eigenvalues of the expansion tensor and $s_a$ those of $S_{ab}=E_{ab}+\frac\mu6h_{ab}$, with $\Sigma=s_1+s_2+s_3=\mu/2$. Put $L=\Lambda/3$. Steps 1 and 2 of \cite{Zero} are written for $\Lambda=0$. They carry over, and these are the places where $\Lambda$ could enter:
+\begin{itemize}\itemsep1pt
+\item \emph{Common eigenframe} (Lemma 3 there). The momentum constraint and the equation $H_{ab}=0$ do not contain $\Lambda$, so the expansion tensor $K$ is a Codazzi tensor. The commutator of derivatives then gives $[K,\mathrm{Ric}_3]=0$. In the Gauss equation $\mathrm{Ric}_3=E+K^2-\theta K+(\ldots)h$ the constant $\Lambda$ is only in the last term, a multiple of the identity. Hence $[K,E]=0$ as before.
+\item \emph{$S$ is a Codazzi tensor.} The equations for $\curl E$ and $D^bE_{ab}$ do not contain $\Lambda$, because $D_a\Lambda=0$.
+\item \emph{Evolution} (Lemma 4 there). The equations for $E'$ and $\mu'$ do not contain $\Lambda$. The geodesic deviation does: $k_a'=-k_a^2-s_a+L$.
+\item \emph{Diagonal slices} (Lemma 5 there). If the frame were not hypersurface-orthogonal, one would have $k_a=\alpha s_a+\beta$ for $a=1,2,3$ during an interval of time, so the determinant with rows $(k_a,s_a,1)$ would vanish there. The new term adds $L$ to every $k_a'$, that is a multiple of the column of ones, and does not change the derivative of the determinant, $-4\alpha^2(s_1-s_2)(s_1-s_3)(s_2-s_3)$. So $\alpha=0$ and the three $k_a$ coincide; then so do the three $k_a'$, hence the three $s_a$, against type I.
+\end{itemize}
+\Hand\ So we have a common eigenframe $e_a$, parallel along the particles, spatial coordinates (the same for all times) with $h=\sum A_b^2\dd x_b^2$, and
 \begin{equation}\label{eq:evol}
 k_a'=-k_a^2-s_a+L,\qquad s_a'=-k_a\Sigma-(k_b+k_c)s_a+k_bs_c+k_cs_b ,
 \end{equation}
@@ -71,7 +80,7 @@ with $\psi=(k_1-k_3)(s_1-s_2)+(k_1-k_2)(s_1-s_3)$, and the relations \eqref{eq:c
 \end{equation}
 \Exact\ (\texttt{c1\_setup.py}). If $V=0$ in the three directions on an open set, then $k_b$ depends only on $t$ and $A_b$ only on $t,x_b$; so $A_b=\alpha_b(t)\beta_b(x_b)$ and new coordinates give (a). \Hand
 
-In Lean the starting point is the diagonal metric: there \eqref{eq:evol}, \eqref{eq:cod} and \eqref{eq:r0} are derived from the field equations, with no other input.
+In Lean the starting point is the diagonal metric: there \eqref{eq:evol}, \eqref{eq:cod} and \eqref{eq:r0} are derived from the field equations for every $\Lambda$, with no other input (\texttt{Dust.sys} and \texttt{Sys.r0}). So only the existence of the diagonal coordinates rests on the list above.
 
 \begin{proposition}\label{prop:A}
 At a point of type I with $\Lambda\neq0$ and $k_1k_2k_3\ne0$ one has $V=0$. \Lean
@@ -93,7 +102,9 @@ So $\Lambda>0$ and $w$ is a constant; exchanging the names $2$ and $3$, take $w=
 \item $a=1$: $\partial_1b_2=\partial_1b_3=0$. \quad $b=1$: $k_a\partial_aA_1=0$, so $A_1=A_1(x_1)$, and we choose $A_1=1$, $x_1=x$.
 \item $a=2,b=3$: it says $\partial_2A_3=\gamma A_2$ with $\gamma$ independent of $t$. The left side contains $1,e^{\lambda t}$ and the right side $1,e^{-\lambda t}$, so $\gamma b_2=0$, $\gamma=0$ and $\partial_2A_3=0$. In the same way $\partial_3A_2=0$.
 \end{itemize}
-So $A_2$ depends on $t,x,y$ and $A_3$ on $t,x,z$; choosing $y$ and $z$ (and, if needed, the overall sign of $A_2$, $A_3$) we have $b_2=b_3=1$. The sectional curvatures of the slices are $\kappa_2=-\partial_x^2A_3/A_3$, $\kappa_3=-\partial_x^2A_2/A_2$, $\kappa_1=-\partial_xA_2\,\partial_xA_3/(A_2A_3)$. Compare with $\kappa_a=s_b+s_c+L-k_bk_c$:
+So $A_2$ depends on $t,x,y$ and $A_3$ on $t,x,z$; $b_2$ depends only on $y$ and $b_3$ only on $z$. Only $A_2^2$ and $A_3^2$ enter the metric. So, if $b_2<0$, we replace $A_2$ by $-A_2$, that is $(a_2,b_2)$ by $(-a_2,-b_2)$: the metric does not change, and $b_2>0$. The same holds for $b_3$. (After this the brackets in (b) and (c) may be negative; only their squares matter.) Now $b_2\,\dd y$ and $b_3\,\dd z$ are the differentials of new coordinates, and with these $b_2=b_3=1$. The sectional curvatures of the slices are $\kappa_2=-\partial_x^2A_3/A_3$, $\kappa_3=-\partial_x^2A_2/A_2$, $\kappa_1=-\partial_xA_2\,\partial_xA_3/(A_2A_3)$. On the other hand $\kappa_a=s_b+s_c+L-k_bk_c$, with $s_1=L$, $s_2=L+\lambda k_2$, $s_3=L-\lambda k_3$ and $3L=\lambda^2$, gives
+\[\kappa_3=\lambda(\lambda+k_2)=\lambda^2\frac{a_2}{A_2},\qquad\kappa_2=\lambda(\lambda-k_3)=\lambda^2\frac{a_3}{A_3},\qquad\kappa_1=(\lambda+k_2)(\lambda-k_3)=\lambda^2\frac{a_2a_3}{A_2A_3}.\]
+Comparing,
 \[\partial_x^2a_2=-\lambda^2a_2,\qquad\partial_x^2a_3=-\lambda^2a_3,\qquad\partial_xa_2\,\partial_xa_3=-\lambda^2a_2a_3 .\]
 If $a_2$ and $a_3$ are both non-zero, the third equation says that their phases differ by a quarter of a period; the phase is then the same for every $y$ and $z$, and a shift of $x$ gives (b). If one of them vanishes on an open set, we get (c), up to $t\to-t$ and the exchange of $y$ and $z$ when it is $a_2$. \Hand\ That (b) and (c) are solutions is \Lean.
 
@@ -107,62 +118,149 @@ With $\Lambda>0$ this forces $x_2x_3=0$, against type I (all $x_a$ distinct and 
 
 \Comp \textbf{Coordinates.} Put $k_1=H+2b$, $k_{2,3}=H-b\pm q$, $R=q^2/3$, $m=\Sigma/3=\mu/6$ and, with $\sigma_a=k_a-H$,
 \[s_a-m=B\sigma_a+G\big(\sigma_a^2-\tfrac13(\sigma_1^2+\sigma_2^2+\sigma_3^2)\big).\]
-The flow \eqref{eq:evol} is polynomial in $(H,b,R,B,G,m,L)$ and homogeneous with weights $1,1,2,1,0,2,2$. For example $m'=-3Hm$ and $G'=3BG+4B+GH$. Type I gives $R\ne0$ and $P=9b^2-3R\neq0$.
+The flow \eqref{eq:evol} is polynomial in $(H,b,R,B,G,m,L)$ and homogeneous with weights $1,1,2,1,0,2,2$. Explicitly,
+\begin{equation}\label{eq:flow}
+\begin{aligned}
+H'&=-H^2-2(b^2+R)-m+L,\qquad\qquad G'=3BG+4B+GH,\qquad\qquad m'=-3Hm,\\
+b'&=-2Hb-b^2+R-Bb+G(R-b^2),\qquad R'=R\,(-2B+4Gb-4H+4b),\\
+B'&=B^2-BH+(2G^2+5G)(b^2+R)-3m,\qquad L'=0 .
+\end{aligned}
+\end{equation}
+Type I gives $R\ne0$ and $P=9b^2-3R\neq0$.
 
-\Comp \textbf{Tower.} Solve \eqref{eq:r0} for $Y$. Now $V$ has three components. Its evolution \eqref{eq:V} must respect the constraint; this is a linear condition $C_1\cdot V=0$, and so are its time derivatives $C_2,C_3$. If $V\neq0$, then $\det(C_1,C_2,C_3)=0$. Divided by $P^3$, it is a polynomial $F_0$ of weight $6$ with $231$ terms. So $F_0=0$ and all its time derivatives vanish too; $F_1,\dots,F_4$ (those of order one to four) are enough. \Lean
+\Comp \textbf{Tower.} Solve \eqref{eq:r0} for $Y$. Now $V$ has three components. Its evolution \eqref{eq:V} must respect the constraint; this is a linear condition $C_1\cdot V=0$, and so are its time derivatives $C_2,C_3$. If $V\neq0$, then $\det(C_1,C_2,C_3)=0$. Divided by $P^3$, it is a polynomial $F_0$ of weight $6$ with $231$ terms. So $F_0=0$ and all its time derivatives vanish too; $F_1,\dots,F_4$ (those of order one to four) are enough. \Lean\ (\texttt{NF.isFlow}, \texttt{NF.tower}, \texttt{F\_all}). The polynomials are generated in a few lines by \texttt{check/base.py}, starting from \eqref{eq:V}, \eqref{eq:r0} and \eqref{eq:flow}.
 
 We show that $F_0=\dots=F_4=0$ leaves so few states that they form a curve, up to scale, and then that curves are impossible. ``Up to scale'' means: after dividing each quantity by the power of a common length given by its weight.
 
 \section{Step 4. If everything depends on one parameter, then $V=0$}
 
-Suppose that, up to scale, all the variables, $L$ included, are algebraic functions of one element $u$ of $\mathbb K$ (and of constants).
+Suppose that $k_1k_2k_3\neq0$, that the $s_a$ are distinct, and that, up to scale, all the variables, $L$ included, are algebraic functions of one element $u$ of $\mathbb K$ (and of constants). We show $V=0$. In Lean this is \texttt{oneParam}. (That $k_a\ne k_b$ follows: if $k_a=k_b$ in $\mathbb K$, the derivative gives $s_a=s_b$.)
 
 \Comp Let $\delta=e_1-\frac{e_1(u)}{u'}\,\partial_t$, or $\delta=\partial_t$ if $u'=0$. Then $\delta u=0$, so $\delta$ kills everything algebraic over $u$. It also kills $L$; as $L\neq0$ is one of the variables, $\delta$ kills the scale too, hence the whole state. \emph{This is the only point where $\Lambda\ne0$ is used}; Section \ref{sec:zero} says what replaces it when $\Lambda=0$. There are two cases.
 
-\Comp \textbf{The state is constant in time.} From $e_1(k_b)=(k_1-k_b)c_b$ and $[\partial_t,e_1]=-k_1e_1$ one gets $(k_1-k_b)^2c_b=0$, so $c_2=c_3=0$. Then $Y=-2k_1X$ and \eqref{eq:r0} becomes $(k_2-k_3)(2k_1+k_2+k_3)X=0$. If $X\neq0$ then $2k_1=-(k_2+k_3)$, and its derivative along $e_1$ is $X=0$. \Lean
+\Comp \textbf{The state is constant in time.} Apply $[\partial_t,e_1]=-k_1e_1$ to $k_b$, with $b=2,3$. As $k_b'=0$, it says $(e_1k_b)'=-k_1\,e_1k_b$. Here $e_1k_b=(k_1-k_b)c_b$ and $c_b'=-k_bc_b$, so $(k_1-k_b)^2c_b=0$ and $c_2=c_3=0$. Applied to $k_1$, it says $X'=-k_1X$, and by \eqref{eq:V} $Y=-2k_1X$. Finally $k_b'=0$ gives $s_2-s_3=-(k_2^2-k_3^2)$, and \eqref{eq:r0} becomes $(k_2-k_3)(2k_1+k_2+k_3)X=0$. If $X\neq0$ then $2k_1=-(k_2+k_3)$, and its derivative along $e_1$ is $X=0$, because $e_1k_2=e_1k_3=0$. \Hand, \Lean\ (\texttt{stationary})
 
-\Comp \textbf{The state moves.} Then $e_1(\cdot)=\tau\,(\cdot)'$ on every function of the state, and the commutator gives $\tau'=-k_1\tau$. If $\tau=0$ then $V=0$. Otherwise put $c_2=\tau p$, $c_3=\tau\bar p$. Then
-\[k_2'=p\,(k_1-k_2),\qquad p'=p\,(k_1-k_2)\quad\Longrightarrow\quad (k_2-p)'=0,\]
-and the same for $k_3,\bar p$. This is the key: along the curve $k_2=p+d$ and $k_3=\bar p+e$ with $d,e$ \emph{constants}. Write $a=k_1$. The equations for $s_2'$ and $s_3'$ are linear in $a'$ and $L$. Solving them, $L'=0$ becomes a polynomial identity in $(a,p,\bar p,d,e)$ with a factor of degree $4$ and $36$ terms. Its time derivatives, combined with explicit multipliers, give $p=\bar p=0$; the degenerate cases (vanishing determinant, $p+\bar p=0$, $d+e=0$, one of $p,\bar p$ zero) are treated one by one. \Lean
+\Comp \textbf{The state moves.} Now $\delta=e_1-\tau\,\partial_t$ kills the state, so $e_1f=\tau f'$ for every function $f$ of the state. Choose $f$ with $f'\neq0$: the commutator gives $(\tau f')'=\tau f''-k_1\tau f'$, that is $\tau'=-k_1\tau$. If $\tau=0$ then $V=0$. Otherwise put $c_2=\tau p$, $c_3=\tau\bar p$. From $e_1k_2=(k_1-k_2)c_2$ and $c_2'=-k_2c_2$,
+\begin{equation}\label{eq:pd}
+k_2'=p\,(k_1-k_2),\qquad p'=p\,(k_1-k_2)\quad\Longrightarrow\quad (k_2-p)'=0,
+\end{equation}
+and the same for $k_3,\bar p$. This is the key: along the curve $k_2=p+d$ and $k_3=\bar p+e$ with $d,e$ \emph{constants}. We shall use several times this remark:
+\begin{equation}\label{eq:const}
+\text{if $p$ is constant, then $p\,(k_1-k_2)=0$, so $p=0$; the same for $\bar p$.}
+\end{equation}
 
-\Comp \textbf{The last case.} If $p=\bar p=0$, then $k_2,k_3$ are constant and $s_b=L-k_b^2$ for $b=2,3$. The equations for $s_2',s_3'$ give $2s_1=2(k_2+k_3)k_1+k_2^2+k_2k_3+k_3^2-L$. Its derivative is a relation $k_1C+2k_2k_3(k_2+k_3)=0$ with $C$ constant. Since $k_1'\ne0$, $C=0$, so $k_2+k_3=0$, and then $s_2=s_3$: impossible. \Lean
+\Comp \textbf{Two linear equations.} Put $s_a=L-k_a^2-k_a'$ in the equations \eqref{eq:evol} for $s_2'$ and $s_3'$, and use \eqref{eq:pd}. No second derivative appears, and we get two linear equations for $k_1'$ and $L$, whose determinant is $-3\Delta$ with
+\[\Delta=k_2^2-k_3^2-k_2\bar p+k_3p .\]
+\emph{(i) If $p+\bar p=0$}, its derivative is $p\,(k_3-k_2)=0$, so $p=\bar p=0$.
+
+\emph{(ii) If $\Delta\ne0$ and $p+\bar p\neq0$}, solve for $k_1'$ and $L$. Then $L'=0$ becomes $(p+\bar p)(s_2-s_3)\,Q=0$, that is $Q=0$, where
+\begin{equation}\label{eq:Q}
+\begin{aligned}
+Q={}&k_1^2\,\big[k_2(4p-3\bar p)+k_3(3p-4\bar p)\big]-k_2k_3\,(k_2+k_3-p-\bar p)(k_2-k_3+2p-2\bar p)\\
+&-k_1\big[k_2k_3(k_2-k_3+4p-4\bar p)+\bar p\,k_2^2-p\,k_3^2+2(p-\bar p)(\bar p\,k_2+p\,k_3)\big].
+\end{aligned}
+\end{equation}
+(In the variables $k_1,p,\bar p,d,e$ it has degree $4$ and $36$ terms.) The derivatives $Q',Q'',\ldots$ vanish as well. For given constants $d,e$ these are several equations in the three unknowns $k_1,p,\bar p$. The elimination, with a computer, gives the following. If $p=0$, they imply $26\,\bar p+19\,d+30\,e=0$; then $\bar p$ is constant, and $\bar p=0$ by \eqref{eq:const}. If $\bar p=0$, they imply $26\,p+30\,d+19\,e=0$, and $p=0$ in the same way. If $p\bar p\neq0$, they have no common solution at all with $\Delta$, $k_1$, $k_2$, $k_3$ and the differences $k_a-k_b$, $s_2-s_3$ different from zero.
+
+\emph{(iii) If $\Delta=0$ and $p+\bar p\ne0$}, use $\Delta'=0$, which is
+\[p'\,(2k_2+k_3-\bar p)=\bar p'\,(2k_3+k_2-p).\]
+If $p=0$ and $\bar p\neq0$, then $\bar p'\ne0$ by \eqref{eq:const}, so $2k_3+k_2=2\bar p+d+2e=0$: $\bar p$ is constant, a contradiction. The case $\bar p=0$, $p\neq0$ is the same. If $p\bar p\neq0$, the elimination among $\Delta=0$, the compatibility of the two linear equations and their derivatives gives $d+e=0$. Then $k_2+k_3=p+\bar p$ and $\Delta=(p+\bar p)(k_2-\bar p)$, so $k_2=\bar p$ and $k_3=p$. As $k_2-p$ is constant, $p'=\bar p'$, that is $p\,(k_1-\bar p)=\bar p\,(k_1-p)$. So $k_1(p-\bar p)=0$, and $k_2=k_3$: a contradiction.
+
+In all cases $p=\bar p=0$. The eliminations in (ii) and in the last case of (iii) are the only parts of this step that are not done by hand. In Lean the statement is \texttt{Curve.empty}, and each elimination is an explicit identity, ``non-zero factors times the wanted quantity equal a combination of the equations''. Independently, \texttt{check/c3\_curve.py} obtains the same result over $\mathbb Q$ with resultants and Gr\"obner bases. \Lean, \Exact
+
+\Comp \textbf{The last case.} If $p=\bar p=0$, then $k_2,k_3$ are constant and $s_b=L-k_b^2$ for $b=2,3$, constant too. As the state moves, $k_1'\neq0$. The difference of the equations for $s_2'$ and $s_3'$, divided by $k_2-k_3$, gives
+\[2s_1=2(k_2+k_3)k_1+k_2^2+k_2k_3+k_3^2-L .\]
+Its derivative is $s_1'=(k_2+k_3)k_1'$. Compare with \eqref{eq:evol} for $s_1'$ and $k_1'$:
+\[k_1C+2k_2k_3(k_2+k_3)=0,\qquad C=3L-k_2^2-k_3^2+k_2k_3 .\]
+Here $C$ is constant, so one more derivative gives $k_1'C=0$ and $C=0$. There remains $k_2k_3(k_2+k_3)=0$. \emph{Since $k_2k_3\neq0$} (this is the hypothesis $k_1k_2k_3\ne0$ of Proposition \ref{prop:A}), $k_2+k_3=0$. Then $k_2^2=k_3^2$ and $s_2=s_3$: impossible. \Hand, \Lean\ (\texttt{curveCase}) \qed
+
+\Disc The hypothesis is necessary here: with $k_2=0$ the last relation holds, and we are in Step 2 with another numbering of the axes.
 
 \section{Step 5. $G$ constant}
 
-Let $G$ be algebraic over $\mathbb Q$, so $G'=e_1(G)=0$. We show that everything depends on one parameter. \Lean
+Let $G$ be algebraic over $\mathbb Q$, so $G'=e_1(G)=0$. We show that everything depends on one parameter, and then Step 4 gives $V=0$; only for $G=-1$ the conclusion is direct. All the formulas follow from \eqref{eq:flow} by differentiation. In Lean the statement is \texttt{caseGconst}. \Lean
 
-\begin{itemize}\itemsep2pt
-\item $G=0$ gives $B=0$ and $m=0$: the three $s_a$ coincide.
-\item $B=0$: then $H=0$, and $H'=B'=0$ give $L$ and $m$ as functions of $b,R$. The parameter is $b/q$.
-\item $3G+4=0$: then $H=0$, and $H'=0$, $L'=0$ and one more derivative give $L$, $B$, $m$. The parameter is again $b/q$.
-\item $G=-1$: here $B=H$ and the slices are flat, $\kappa_a=0$. A short computation by hand gives first $Y=(k_2+k_3-k_1)X$ and then $(k_1-k_2)(k_1-k_3)X=0$. So $V=0$ at once.
-\item Otherwise put $B=Gy$, so $H=-(3G+4)y$. Three successive derivatives give $L$, then $m$, then a relation
+\begin{itemize}\itemsep3pt
+\item $G=0$. Then $G'=4B=0$, so $B=0$, and $B'=-3m=0$. All the $s_a$ are equal to $m=0$: excluded.
+\item $B=0$, $G\ne0$. Then $G'=GH=0$ gives $H=0$. Now $B'=0$ and $H'=0$ read $3m=(2G^2+5G)(b^2+R)$ and $L=2(b^2+R)+m$. The parameter is $b/q$.
+\item $3G+4=0$. Then again $G'=GH=0$ and $H=0$. From $H'=0$, $L=2(b^2+R)+m$; from $L'=0$, $3B(b^2+R)=b\,(b^2-3R)$; one more derivative gives $27m=36B^2-31(b^2+R)$. (Here $b^2+R\neq0$: otherwise the second relation gives $bR=0$, hence $b=R=0$.) The parameter is again $b/q$.
+\item $G=-1$. First, $G'=B-H=0$, so $B=H$. Then $B'=H'$ gives $L=H^2-b^2-R-2m$. \emph{Only with both relations} the slices are flat: putting them in $\kappa_a=s_b+s_c+L-k_bk_c$ one finds $\kappa_1=\kappa_2=\kappa_3=0$. The differences of these three equations are
+\[s_1-s_2=k_3(k_1-k_2),\qquad s_1-s_3=k_2(k_1-k_3).\]
+Their derivatives along $e_1$, by \eqref{eq:cod}, are
+\[Y=k_3X+(k_1-k_2)(k_1-k_3)\,c_3,\qquad Y=k_2X+(k_1-k_2)(k_1-k_3)\,c_2 .\]
+Differentiate the first in time with \eqref{eq:V} and eliminate $c_2,c_3$: the result is $(k_2-k_3)\,[\,Y-(k_2+k_3-k_1)X\,]=0$. Differentiate the bracket in the same way: $(k_1-k_2)(k_1-k_3)X=0$. So $X=0$, then $Y=0$ and $c_2=c_3=0$, that is $V=0$ at once, without Step 4. (\texttt{flat})
+\item Otherwise put $B=Gy$, with $y\neq0$; then $G'=0$ gives $H=-(3G+4)y$. The compatibility of $H'$ with $B'$ gives $L$, and its derivative, divided by $G+1$, gives $m$. With $Q=6G^2+23G+18$ (not the polynomial of Step 4),
+\begin{align*}
+L&=\tfrac{10G+12}{G}\,m-Q\,(b^2+R)-G(3G+4)\,y^2,\\
+18(3G+4)\,m\,y&=GQ\,b\,(3R-b^2)+6G(2G+3)(3G+8)\,y\,(b^2+R)+4G^2(3G+4)\,y^3 .
+\end{align*}
+One more derivative gives a relation between $b,R,y$ alone,
 \[A_2(\beta)\rho^2+A_1(\beta)\rho+A_0(\beta)=0,\qquad\beta=b/y,\quad\rho=R/y^2,\]
-where $A_2=-9Q\,(Q\beta^2+4(G+2)\beta+6G^2+14G+8)$ and $Q=6G^2+23G+18$. If $A_1$ and $A_2$ are not both zero, $\rho$ is algebraic over $\beta$. If both are zero, then $\beta$ is algebraic over $G$: when $Q\neq0$ by $A_2$, when $Q=0$ because $A_1$ reduces to $(90G+108)\beta+37G-18$ and $90G+108\ne0$.
+where $A_2=-9Q\,(Q\beta^2+4(G+2)\beta+6G^2+14G+8)$. If $A_1$ and $A_2$ are not both zero, $\rho$ is algebraic over $\beta$, which is the parameter. If both are zero, then $\beta$ is algebraic over $G$ and the parameter is $\rho$: when $Q\neq0$ by $A_2$, when $Q=0$ because $A_1$ reduces to a multiple of $(90G+108)\beta+37G-18$, and $90G+108\ne0$.
 \end{itemize}
 
 \section{Step 6. The general case, with the help of a prime}\label{sec:prime}
 
-Let $G$ be transcendental over $\mathbb Q$. We show that $b^2/H^2$, $R/H^2$, $B^2/H^2$, $m/H^2$ are algebraic over $\mathbb Q(G)$; differentiating $R/H^2$ in time, so is $L/H^2$, and Step 4 applies with $u=G$. \Lean
+Let $G$ be transcendental over $\mathbb Q$. We show that $b^2/H^2$, $R/H^2$, $B^2/H^2$, $m/H^2$ are algebraic over $\mathbb Q(G)$, and $H\neq0$. Differentiating $R/H^2$ in time, so is $L/H^2$, and Step 4 applies with $u=G$. In Lean these are \texttt{ratio} (the claim) and \texttt{caseGtrans} (the conclusion). \Lean
 
-\Comp \textbf{The idea.} Suppose not. Then for one of the four numbers $x\in\{b^2,R,B^2,m\}$, $x\neq0$, the ratio $t=H^2/x$ is either zero or independent of $G$. So no polynomial relation with integer coefficients prevents us from ``setting'' $G=7$, $t=0$ and working modulo the prime $p=32003$. In precise terms, there is a valuation ring $\mathcal O$ of the algebraic closure of $\mathbb K$ in whose residue field $p=0$, $G=7$ and $t=0$. An element of $\mathcal O$ whose residue is zero will be called \emph{small}.
+The argument has four parts. The first, the second and the logic of the other two are ordinary algebra. The certificates in the last two are computations modulo a prime, which we describe so that they can be repeated.
 
-\Comp \textbf{Residue points.} Rescale so that the largest of $b,\sqrt R,B,\sqrt m$ becomes $1$. Then these four quantities are in $\mathcal O$, not all small, and $H$ is small. If $L$ is in $\mathcal O$ too, the residues are a common zero of $F_0,\dots,F_4$ at $G=7$, $H=0$ modulo $p$. Explicit certificates (sums of multiples) show that it lies in one of five families:
-{\small\begin{align*}
-\mathcal C_1&:\ R=m=0,\ B=-Gb; & \mathcal C_2&:\ m=0,\ R=3b^2,\ B=2Gb;\\
-\mathcal F_1&:\ H=-2b,\ B=-Gb, & L&=G^2R,\ m=L+2GR\ \ (k_1=0);\\
-\mathcal F_{23}&:\ 3R=(H-b)^2,\ 2B=GH,\!\! & 12L&=G^2(4b-H)^2,\ 6(m-L)=G(4b-H)^2\ (k_2k_3=0);\\
-\mathcal F_4&:\ H=-2b,\ R=3b^2, & 3L&=(B-2Gb)^2,\ m=L-2b(B-2Gb)\quad(k_1=0,\ P=0).
-\end{align*}}
-If instead $1/L$ is small, one uses the coefficients of the highest powers of $L$; the outcome is $\mathcal C_1$, $\mathcal C_2$ or a set $\mathcal E$: $b=B=0$, $2m=GR$.
+\Comp \textbf{1. The idea.} Suppose the claim is false. Then for one of the four numbers $x\in\{b^2,R,B^2,m\}$, $x\neq0$, the ratio $t=H^2/x$ is either zero or transcendental over $\mathbb Q(G)$. (If $H=0$, take $x=R$.) So $G$ and $t$, if $t\ne0$, satisfy no polynomial relation with integer coefficients. Nothing prevents us from ``setting'' $G=7$, $t=0$ and working modulo the prime $\ell=32003$. In precise terms: in the ring $\mathbb Z[G,t]$ the elements $\ell,\ G-7,\ t$ generate a maximal ideal, and by a standard theorem (existence of valuation rings dominating a local ring) there is a valuation ring $\mathcal O$ of the algebraic closure of $\mathbb K$ in whose residue field $\ell=0$, $G=7$ and $t=0$. \Hand, \Lean\ (\texttt{Loc.exPlace})
 
-\Comp \textbf{Near each family.} None of these is yet a contradiction: the true state could be \emph{close} to a family without being on it. Take the equations of the family; on the true state their left sides are small numbers. Let $\epsilon$ be the largest in the sense of $\mathcal O$, and divide by it. The $F_i$ vanish on the families to order one ($\mathcal F_{23},\mathcal F_4,\mathcal E$) or two ($\mathcal C_1,\mathcal C_2,\mathcal F_1$), as identities with integer coefficients. Dividing $F_i=0$ by $\epsilon$ or $\epsilon^2$ and taking residues, the ratios satisfy the leading forms. A last set of certificates modulo $p$ shows that the leading forms of $F_0,\dots,F_3$ have only the zero solution. But one ratio is $1$. The only way out is that all the small numbers are exactly zero, and then the state is \emph{on} the family: $R=0$ on $\mathcal C_1$, $P=0$ on $\mathcal C_2$ and $\mathcal F_4$, $k_1=0$ on $\mathcal F_1$, $k_2k_3=0$ on $\mathcal F_{23}$, $1/L=0$ on $\mathcal E$. All are excluded. \qed
+We need three properties of a valuation ring. For every $x\neq0$ of the field, $x$ or $1/x$ is in $\mathcal O$. So, among finitely many elements, there is one that divides all the others in $\mathcal O$; we call it \emph{the largest}. And if $x^2\in\mathcal O$ then $x\in\mathcal O$. An element of $\mathcal O$ whose residue is zero will be called \emph{small}. One can think of $\mathcal O$ as the quantities that stay finite in a limit, and of the residue as the value of the limit.
 
-\Disc A computation modulo a prime is normally an indication, not a proof, because a solution can disappear or run to infinity when reduced. Here nothing is lost: $\mathcal O$ contains the rescaled state, and the second part of the argument follows the state wherever it lands. One prime and one value of $G$ are enough. The families $\mathcal F_1,\mathcal F_{23}$ are the states of Step 2, the true inhomogeneous solutions; the method sees them, as it must.
+\Comp \textbf{2. Rescaling.} The polynomials $F_i$ are homogeneous, so we may rescale the state until the largest of $b,\sqrt R,B,\sqrt m$ is $1$. Then these four quantities are in $\mathcal O$ and are not all small. $H$ is small, because $H^2=t\,x$ with $x\in\mathcal O$. Of $L$ we know nothing: either $L\in\mathcal O$, or $1/L$ is small. \Hand
+
+\Comp \textbf{3. Where the state can be: residue points.} If $L\in\mathcal O$, the residues of $(b,R,B,m,L)$ are a common zero, modulo $\ell$, of the five polynomials $F_0,\dots,F_4$ with $G=7$ and $H=0$. If $1/L$ is small, divide $F_i$ by the highest power of $L$ that it contains; the residues are a common zero of the coefficients of these powers ($L,L,L^2,L^2,L^3$). Except for $b=R=B=m=0$, which is excluded by the rescaling, these systems have only the following solutions.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+ & Residue point ($H=0$, $G=7$, modulo $\ell$) & In Lean\\\midrule
+$\mathcal C_1$ & $R=m=0,\ B=-7b$ & \texttt{Loc.glob}, \texttt{Loc.globT}\\
+$\mathcal C_2$ & $m=0,\ R=3b^2,\ B=14b$ & \texttt{Loc.glob}, \texttt{Loc.globT}\\
+$\mathcal F_1$ & $b=B=0,\ L=49R,\ m=63R$ & \texttt{Loc.glob}\\
+$\mathcal F_{23}$ & $B=0,\ 3R=b^2,\ 12L=784\,b^2,\ 6(m-L)=112\,b^2$ & \texttt{Loc.glob}\\
+$\mathcal F_4$ & $b=R=0,\ m=L,\ B^2=3L$ & \texttt{Loc.glob}\\
+$\mathcal E$ & $b=B=0,\ 2m=7R$\quad(only with $1/L$ small) & \texttt{Loc.globT}\\\bottomrule
+\end{tabular}
+\end{center}
+In computer algebra this is a primary decomposition in at most five variables over the field with $\ell$ elements; it takes seconds. In Lean it is a list of explicit identities (sums of multiples of the $F_i$). \Lean, \Exact
+
+\Comp \textbf{4. Near each residue point.} None of this is yet a contradiction: the true state could be \emph{close} to such a point without being equal to it. But each residue point is on a family of states defined for \emph{every} value of $G$ and $H$, on which all the $F_i$ vanish. The families, and what excludes the true state from them, are:
+\begin{center}\small
+\begin{tabular}{@{}llcl@{}}\toprule
+ & The family: these quantities vanish & Order & Excluded because\\\midrule
+$\mathcal C_1$ & $R,\quad B+Gb,\quad m$ & 2 & $R\ne0$\\
+$\mathcal C_2$ & $R-3b^2,\quad B-2Gb,\quad m$ & 2 & $P\neq0$\\
+$\mathcal F_1$ & $H+2b,\quad B+Gb,\quad L-G^2R,\quad m-L-2GR$ & 2 & $k_1\neq0$\\
+$\mathcal F_{23}$ & $3R-(H-b)^2,\quad 2B-GH,\quad 12L-G^2(4b-H)^2,$ & 1 & $k_2k_3\ne0$\\
+ & $6(m-L)-G(4b-H)^2$ & & \\
+$\mathcal F_4$ & $H+2b,\quad R-3b^2,\quad L-3\gamma^2,\quad m-3\gamma^2+6b\gamma$ & 1 & $k_1\neq0$\\
+$\mathcal E$ & $b,\quad B,\quad 2m-GR,\quad 1/L$ & 1 & $1/L\neq0$\\\bottomrule
+\end{tabular}
+\end{center}
+with $3\gamma=B-2Gb$ in $\mathcal F_4$. (Setting $H=0$, $G=7$ one finds the residue points again. Recall $P=9b^2-3R$, $k_1=H+2b$ and $k_2k_3=(H-b)^2-3R$.)
+
+Take the quantities of one family. On the true state they are small numbers. Suppose that they are not all zero, let $\epsilon$ be the largest, and call $u,v,\ldots$ their ratios to $\epsilon$: they are in $\mathcal O$, and one of them is $1$. The $F_i$ vanish on the family to the order given in the table, as identities with integer coefficients in all the variables. So $F_i=\epsilon^n\,(f_i(u,v,\ldots)+\text{small})$, with $n=1$ or $2$ and $f_i$ a form of degree $n$, the \emph{leading form}. Divide $F_i=0$ by $\epsilon^n$ and take residues: $f_i(u,v,\ldots)=0$ modulo $\ell$. \emph{If the leading forms of $F_0,\dots,F_3$ have only the zero solution, this is impossible, since one ratio is $1$.} Then all the quantities are exactly zero, the state is \emph{on} the family, and the last column gives the contradiction.
+
+There is one change for $\mathcal C_2$. There the $F_i$ contain to first order only the combination $G\frac{R-3b^2}2-2b\,(B-2Gb)-m$; so we take as small quantities $\frac{R-3b^2}2$, $B-2Gb$ and the square root of that combination, in the place of $m$. We call $v,w,u$ their ratios to the largest. With this choice the order is $2$.
+
+It remains to look at the leading forms.
+\begin{itemize}\itemsep2pt
+\item \emph{Order 1} ($\mathcal F_{23},\mathcal F_4,\mathcal E$). Four linear forms in four unknowns: one determinant. At the residue point it can be computed for every $G$, and up to a constant and a power of the scale it is
+\begin{align*}
+\mathcal F_4&:\ (5G^2+14G+12)^3, & \mathcal E&:\ G^{15}(G+1)(2G+3)^4,\\
+\mathcal F_{23}&:\ G^{25}(1200G^3+4650G^2+5518G+2095).
+\end{align*}
+With its constant, none of them is zero modulo $\ell$ at $G=7$.
+\item \emph{Order 2} ($\mathcal C_1,\mathcal C_2,\mathcal F_1$). Four quadratic forms in three unknowns (four for $\mathcal F_1$). For $\mathcal C_1$ and $\mathcal C_2$ the coefficients contain also $L$, or $1/L=0$. For example, the first form of $\mathcal C_2$ with $1/L$ small is, up to a factor, $6b\,w^2+Gvw+24b\,u^2$. In each case a power of every unknown is a combination of the four forms modulo $\ell$, whatever $L$ is; so only the zero solution remains.
+\end{itemize}
+In Lean these are \texttt{Loc.locC1}, \texttt{locC2}, \texttt{locF1}, \texttt{locF23}, \texttt{locF4}, \texttt{locE} (and \texttt{locC1i}, \texttt{locC2i} for $1/L$ small); parts 3 and 4 together are \texttt{Loc.noPoint} and \texttt{Loc.noPointT}. The program \texttt{check/c6\_formulas.py} repeats parts 3 and 4 in seconds, with Singular and without Lean. \Lean, \Exact\ \qed
+
+\Disc A computation modulo a prime is normally an indication, not a proof, because a solution can disappear or run to infinity when reduced. Here nothing is lost: $\mathcal O$ contains the rescaled state, and part 4 of the argument follows the state wherever it lands. One prime and one value of $G$ are enough. The families $\mathcal F_1,\mathcal F_{23}$, where $k_1=0$ or $k_2k_3=0$, contain the states of Step 2, the true inhomogeneous solutions; the method sees them, as it must.
 
 \section{The same proof for $\Lambda=0$}\label{sec:zero}
 
-Steps 3, 5 and 6 do not use the value of $\Lambda$. Only Step 4 changes, because with $L=0$ nothing fixes the scale. All of this section is \Lean.
+Steps 3, 5 and 6 do not use the value of $\Lambda$. Only Step 4 changes, because with $L=0$ nothing fixes the scale. All of this section is \Lean\ (\texttt{curve0}, \texttt{fixedPoint}, \texttt{kasner} in the file \texttt{ZeroL}).
 
 \Comp \textbf{Flow and scaling.} The derivation $\delta$ of Step 4 still kills every ratio of weight zero. So it acts on the state as a change of scale: $\delta k_a=\sigma k_a$, $\delta s_a=2\sigma s_a$. If $u'\neq0$ this means $e_1=\tau\,\partial_t+(\text{scaling by }\sigma)$ on the state. The relations \eqref{eq:cod} and \eqref{eq:r0} are then three linear homogeneous equations for $(\tau,\sigma)$. If $V\ne0$, their $2\times2$ minors vanish, with all their time derivatives.
 
@@ -177,7 +275,7 @@ Steps 3, 5 and 6 do not use the value of $\Lambda$. Only Step 4 changes, because
 \section{What is certain and what is not}\label{sec:levels}
 
 \begin{center}\small
-\begin{tabularx}{\textwidth}{@{}XX@{}}\toprule
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
 Statement & Level\\\midrule
 Theorem \ref{thm:lean} (i) & Lean: \texttt{SilentDust.no\_gradient}\\
 Theorem \ref{thm:lean} (ii) & Lean: \texttt{SilentDust.alternative}\\
@@ -193,9 +291,27 @@ From (iii) to the explicit metrics (Step 2) & By hand, elementary integration\\
 \end{tabularx}
 \end{center}
 
+\noindent For the central step, Proposition \ref{prop:A}, this is where each part is found in Lean (folder \texttt{theorem/Mm}, names in the namespace \texttt{Silent}), and what a reader without Lean can do.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{.36\textwidth}>{\raggedright\arraybackslash}X@{}}\toprule
+Part & Lean statement (file) & Without Lean\\\midrule
+Step 3, field & \texttt{ring\_direction} (\texttt{Main})& by hand\\
+Step 3, tower & \texttt{NF.tower} (\texttt{Setup}), \texttt{F\_all} (\texttt{Tower})& computer algebra: \texttt{base.py}\\
+Step 4, constant state & \texttt{stationary} (\texttt{Alg})& by hand\\
+Step 4, (i)--(iii) & \texttt{Curve.empty} (\texttt{Curve})& by hand, except the eliminations: \texttt{c3\_curve.py}\\
+Step 4, last case & \texttt{curveCase} (\texttt{Alg})& by hand\\
+Step 5 & \texttt{caseGconst}, \texttt{flat} (\texttt{ConstG})& by hand, with patience; or \texttt{c6\_formulas.py}\\
+Step 6, parts 1--2 & \texttt{Loc.exPlace}, \texttt{Loc.noGeneric} (\texttt{Place})& by hand\\
+Step 6, part 3 & \texttt{Loc.glob}, \texttt{Loc.globT} (\texttt{Glob})& computer algebra: \texttt{c6\_formulas.py}\\
+Step 6, part 4 & \texttt{Loc.noPoint}, \texttt{Loc.noPointT} (\texttt{Place})& the logic by hand; the leading forms with \texttt{c6\_formulas.py}\\
+All together & \texttt{one\_direction} (\texttt{Main})& \\\bottomrule
+\end{tabularx}
+\end{center}
+
 So Theorem \ref{thm:main} \emph{as a whole} is not a Lean theorem: Lean takes the diagonal metric as its starting point. The Lean project is in \texttt{theorem/}, with instructions to rebuild it. The large polynomial identities are verified by the Lean kernel itself, by evaluating both sides at one large integer point chosen so that two different polynomials of the given size cannot agree there; no external program is trusted.
 
-The formal theorem was first proved for $\Lambda\neq0$ only; Section \ref{sec:zero} was added later. An earlier, unpublished version of this paper had a longer Step 6, with four slices and multiplicities, and Gr\"obner bases in Step 4. Its programs are still in \texttt{check/} as an independent confirmation, together with the recomputation of a second AI reader. This work was carried out with Claude, an AI model made by Anthropic. \textbf{No human expert has checked it yet.} The parts to read first are the three lines ``by hand'' in the table and the definition \texttt{SilentDust} in \texttt{theorem/Mm/Smooth.lean}.
+The formal theorem was first proved for $\Lambda\neq0$ only; Section \ref{sec:zero} was added later. An earlier, unpublished version of this paper had a longer Step 6, with four slices and multiplicities, and Gr\"obner bases in Step 4. Its programs are still in \texttt{check/} as an independent confirmation (\texttt{c1}--\texttt{c5}), together with the recomputation of a second AI reader. This work was carried out with Claude, an AI model made by Anthropic. \textbf{No human expert has checked it yet.} The parts to read first are the three lines ``by hand'' in the table and the definition \texttt{SilentDust} in \texttt{theorem/Mm/Smooth.lean}.
 
 \section{Discussion: what we expect to be new, and what it implies}\label{sec:new}
 
